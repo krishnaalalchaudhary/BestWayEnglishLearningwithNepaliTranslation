@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>LinguaNepal Pro | 90+ Daily Conversations | English with Nepali</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: linear-gradient(145deg, #f8fafc 0%, #eef2f7 100%);
+      color: #0f172a;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      border-radius: 2rem;
+      padding: 1.2rem 2rem;
+      margin-bottom: 2rem;
+      color: white;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .logo p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 5px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 1rem;
+      backdrop-filter: blur(2px);
+    }
+    .nav-btn i {
+      margin-right: 8px;
+    }
+    .nav-btn.active, .nav-btn:hover {
+      background: #ffd966;
+      color: #1e2f4b;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+    .panel.active-panel {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      border-left: 6px solid #2a5298;
+      padding-left: 1rem;
+      color: #0f2b4d;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .vocab-card, .grammar-card, .conversation-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      box-shadow: 0 12px 25px -10px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #e2e8f0;
+    }
+    .vocab-card:hover, .grammar-card:hover, .conversation-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.15);
+    }
+    .eng-word {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .nepali-trans {
+      background: #f1f5f9;
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin: 0.6rem 0;
+      color: #334155;
+    }
+    .badge {
+      background: #e6f0ff;
+      color: #1e40af;
+      font-size: 0.7rem;
+      border-radius: 30px;
+      padding: 0.2rem 0.7rem;
+      font-weight: 600;
+    }
+    .question-bubble {
+      background: #eef2ff;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+    .question-text {
+      font-weight: 700;
+      color: #1e40af;
+      font-size: 1rem;
+    }
+    .answer-text {
+      margin-top: 8px;
+      color: #334155;
+    }
+    .communication-tip {
+      background: #e0f2fe;
+      border-left: 4px solid #0284c7;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+    .filter-bar {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .filter-btn {
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      border: none;
+    }
+    .filter-btn.active-filter, .filter-btn:hover {
+      background: #2a5298;
+      color: white;
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: #475569;
+      font-size: 0.8rem;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 2rem;
+    }
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .hero { flex-direction: column; gap: 1rem; text-align: center; }
+      .nav-tabs { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="hero">
+    <div class="logo">
+      <h1><i class="fas fa-language"></i> LinguaNepal Pro</h1>
+      <p>अंग्रेजी सिकौं | 90+ Daily Conversation Q&A | नेपाली अनुवाद सहित</p>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-btn active" data-tab="vocab"><i class="fas fa-book-open"></i> Vocabulary</button>
+      <button class="nav-btn" data-tab="grammar"><i class="fas fa-spell-check"></i> Grammar</button>
+      <button class="nav-btn" data-tab="conversation"><i class="fas fa-comments"></i> Daily Conversation</button>
+      <button class="nav-btn" data-tab="stories"><i class="fas fa-feather-alt"></i> Stories</button>
+    </div>
+  </div>
+
+  <div id="vocabPanel" class="panel active-panel">
+    <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Essential Vocabulary (नेपाली अर्थसहित)</h2>
+    <div class="card-grid" id="vocabList"></div>
+    <div style="text-align:center; margin-top:1rem"><button id="loadMoreVocab"><i class="fas fa-plus-circle"></i> Load More Words</button></div>
+  </div>
+
+  <div id="grammarPanel" class="panel">
+    <h2 class="section-title"><i class="fas fa-ruler-combined"></i> Grammar Essentials (व्याकरण)</h2>
+    <div class="card-grid" id="grammarList"></div>
+  </div>
+
+  <!-- Daily Conversation Panel - 90+ Questions with Answers & Nepali -->
+  <div id="conversationPanel" class="panel">
+    <h2 class="section-title"><i class="fas fa-comments"></i> Daily Conversation Q&A (दैनिक अंग्रेजी कुराकानी)</h2>
+    <div class="filter-bar">
+      <span style="font-weight:600;">📌 Filter:</span>
+      <button class="filter-btn active-filter" data-filter="all">All (92+)</button>
+      <button class="filter-btn" data-filter="greeting">Greetings</button>
+      <button class="filter-btn" data-filter="introduction">Intro</button>
+      <button class="filter-btn" data-filter="daily">Daily Routine</button>
+      <button class="filter-btn" data-filter="travel">Travel</button>
+      <button class="filter-btn" data-filter="shopping">Shopping</button>
+      <button class="filter-btn" data-filter="emergency">Emergency</button>
+      <button class="filter-btn" data-filter="patient">Patient & Nurse</button>
+      <button class="filter-btn" data-filter="doctor">Doctor & Pharmacy</button>
+      <button class="filter-btn" data-filter="family">Family</button>
+      <button class="filter-btn" data-filter="work">Work & Office</button>
+      <button class="filter-btn" data-filter="weather">Weather</button>
+      <button class="filter-btn" data-filter="education">Education</button>
+      <button class="filter-btn" data-filter="mixed">MIXED ALL</button>
+    </div>
+    <div class="card-grid" id="conversationList"></div>
+    <div class="communication-tip">
+      <i class="fas fa-lightbulb"></i> <strong>Practice Tip:</strong> Read the question, then say the answer aloud. Cover the Nepali side and test yourself. Daily practice builds fluency!
+    </div>
+  </div>
+
+  <div id="storiesPanel" class="panel">
+    <h2 class="section-title"><i class="fas fa-book-reader"></i> Real-life Paragraphs & Dialogues (नेपाली अनुवाद)</h2>
+    <div class="card-grid" id="storiesList"></div>
+  </div>
+  <footer>✨ 90+ daily conversations | Patient & Nurse, Doctor, Family, Office, Weather, Education + more | अंग्रेजी बोल्न अभ्यास गर्नुहोस् ✨</footer>
+</div>
+
+<script>
+  // ---------- VOCABULARY ----------
+  let vocabulary = [
+    { eng: "Hello", nep: "नमस्ते", example: "Hello, how are you? - तपाईलाई कस्तो छ?" },
+    { eng: "Friend", nep: "साथी", example: "You are my best friend. - तिमी मेरो मिल्ने साथी हौ" },
+    { eng: "School", nep: "विद्यालय", example: "I go to school daily. - म दैनिक विद्यालय जान्छु" },
+    { eng: "Beautiful", nep: "सुन्दर", example: "The mountain is beautiful. - पहाड सुन्दर छ" },
+    { eng: "Learn", nep: "सिक्नु", example: "We learn English together. - हामी सँगै अंग्रेजी सिक्छौं" },
+    { eng: "Family", nep: "परिवार", example: "My family supports me. - मेरो परिवारले सहयोग गर्छ" },
+    { eng: "Happy", nep: "खुसी", example: "I am happy today. - आज म खुसी छु" },
+    { eng: "Speak", nep: "बोल्नु", example: "I speak English. - म अंग्रेजी बोल्छु" },
+    { eng: "Understand", nep: "बुझ्नु", example: "Do you understand? - तपाईं बुझ्नुहुन्छ?" },
+    { eng: "Please", nep: "कृपया", example: "Please help me. - कृपया मलाई सहयोग गर्नुहोस्" },
+    { eng: "Sorry", nep: "माफ गर्नुहोस्", example: "I am sorry. - म माफी चाहन्छु" },
+    { eng: "Thank you", nep: "धन्यवाद", example: "Thank you for your help. - तपाईंको सहयोगको लागि धन्यवाद" },
+    { eng: "Medicine", nep: "औषधि", example: "Take your medicine on time. - समयमा औषधि खानुहोस्" },
+    { eng: "Nurse", nep: "नर्स", example: "The nurse is very kind. - नर्स धेरै दयालु छिन्" }
+  ];
+  const extraVocab = [
+    { eng: "Confidence", nep: "आत्मविश्वास", example: "Speak with confidence. - आत्मविश्वासले बोल्नुहोस्" },
+    { eng: "Conversation", nep: "कुराकानी", example: "Let's start a conversation. - कुराकानी सुरू गरौं" }
+  ];
+
+  const grammarLessons = [
+    { title: "Present Simple Tense", nepali: "सामान्य वर्तमान काल", rule: "Subject + V1 + s/es. Ex: She eats rice. (उनी भात खान्छिन्)" },
+    { title: "Past Simple Tense", nepali: "सामान्य भूत काल", rule: "Subject + V2. Ex: I went to market. (म बजार गए)" },
+    { title: "Future with 'will'", nepali: "भविष्य काल", rule: "Subject + will + V1. Ex: We will study. (हामी पढ्नेछौं)" },
+    { title: "Modal 'Can' for Ability", nepali: "सक्नु", rule: "Can + V1. Ex: He can swim. (उनी पौडिन सक्छन्)" },
+    { title: "Asking Questions", nepali: "प्रश्न सोध्ने तरिका", rule: "Do/Does + subject + V1? Ex: Do you like tea? (के तपाईं चिया मन पराउनुहुन्छ?)" }
+  ];
+
+  // ---------- 92+ CONVERSATION QA (EXPANDED) ----------
+  const conversationQuestions = [
+    // Greetings (6)
+    { category: "greeting", question: "Hello! How are you?", answer: "I am fine, thank you. And you?", nepali: "नमस्ते! तपाईंलाई कस्तो छ? - म ठीक छु, धन्यवाद। र तपाईं?" },
+    { category: "greeting", question: "Good morning! How did you sleep?", answer: "Good morning! I slept well, thanks.", nepali: "शुभ प्रभात! तपाईंको निद्रा कस्तो रह्यो? - शुभ प्रभात! म राम्रोसँग सुतेँ, धन्यवाद।" },
+    { category: "greeting", question: "Hey, what's up?", answer: "Not much, just relaxing. You?", nepali: "के छ नयाँ? - खासै केही छैन, आराम गर्दै। तपाईं?" },
+    { category: "greeting", question: "How have you been?", answer: "I've been busy but good.", nepali: "तपाईं कस्तो हुनुहुन्छ? - म व्यस्त तर ठीक छु।" },
+    { category: "greeting", question: "Nice to meet you!", answer: "Nice to meet you too!", nepali: "तपाईंलाई भेटेर खुशी लाग्यो! - मलाई पनि खुशी लाग्यो!" },
+    { category: "greeting", question: "Long time no see!", answer: "Yes, it's been a while!", nepali: "धेरै दिनपछि भेट भयो! - हो, धेरै भयो!" },
+    { category: "greeting", question: "Hi there! How's everything?", answer: "Everything is great, thanks for asking!", nepali: "नमस्ते! सबै कस्तो छ? - सबै राम्रो छ, सोध्नुभएकोमा धन्यवाद!" },
+{ category: "greeting", question: "What's new with you?", answer: "Not much, just working on my English skills.", nepali: "तपाईंमा के नयाँ छ? - खासै केही छैन, मेरो अंग्रेजी कौशलमा काम गर्दै छु।" },
+{ category: "greeting", question: "How's your family doing?", answer: "They are all doing well, thank you.", nepali: "तपाईंको परिवार कस्तो छ? - सबै राम्रो छन्, धन्यवाद।" },
+{ category: "greeting", question: "Good afternoon! Have you eaten?", answer: "Yes, I just had lunch. And you?", nepali: "शुभ दिउँसो! खाना खानुभयो? - हो, मैले भर्खर खाना खाएँ। र तपाईं?" },
+{ category: "greeting", question: "Good evening! How was your day?", answer: "It was productive, thank you.", nepali: "शुभ सन्ध्या! तपाईंको दिन कस्तो थियो? - उत्पादक थियो, धन्यवाद।" },
+{ category: "greeting", question: "Nice to see you again!", answer: "Likewise! It's been too long.", nepali: "तपाईंलाई फेरि भेटेर राम्रो लाग्यो! - मलाई पनि! धेरै भयो।" },
+{ category: "greeting", question: "How are you feeling today?", answer: "I'm feeling much better than yesterday.", nepali: "आज तपाईंलाई कस्तो महसुस भइरहेको छ? - म हिजो भन्दा धेरै राम्रो महसुस गरिरहेको छु।" },
+{ category: "greeting", question: "What's going on?", answer: "Nothing special, just relaxing at home.", nepali: "के भइरहेको छ? - खासै केही छैन, घरमा आराम गर्दै।" },
+{ category: "greeting", question: "How's work going?", answer: "It's busy but I'm managing well.", nepali: "काम कस्तो चलिरहेको छ? - व्यस्त छ तर म राम्ररी व्यवस्थापन गरिरहेको छु।" },
+{ category: "greeting", question: "Long time, where have you been?", answer: "I was traveling for work. Just got back.", nepali: "धेरै भयो, तपाईं कहाँ हुनुहुन्थ्यो? - म कामको लागि यात्रामा थिएँ। भर्खर फर्किएँ।" },
+    // Introduction (7)
+    { category: "introduction", question: "What is your name?", answer: "My name is [Name]. What is yours?", nepali: "तपाईंको नाम के हो? - मेरो नाम [नाम] हो। तपाईंको?" },
+    { category: "introduction", question: "Where are you from?", answer: "I am from Nepal. I live in Kathmandu.", nepali: "तपाईं कहाँ बाट हुनुहुन्छ? - म नेपाल बाट हुँ।" },
+    { category: "introduction", question: "What do you do?", answer: "I am a student. I study English.", nepali: "तपाईं के गर्नुहुन्छ? - म विद्यार्थी हुँ।" },
+    { category: "introduction", question: "How old are you?", answer: "I am 20 years old.", nepali: "तपाईंको उमेर कति हो? - म २० वर्षको हुँ।" },
+    { category: "introduction", question: "What is your hobby?", answer: "I love reading books.", nepali: "तपाईंको शौक के हो? - मलाई किताब पढ्न मन पर्छ।" },
+    { category: "introduction", question: "Do you speak English?", answer: "Yes, I am learning.", nepali: "के तपाईं अंग्रेजी बोल्नुहुन्छ? - हो, म सिक्दै छु।" },
+    { category: "introduction", question: "Are you married?", answer: "No, I am single.", nepali: "तपाईं विवाहित हुनुहुन्छ? - होइन, म अविवाहित हुँ।" },
+    // Daily Routine (10)
+    { category: "daily", question: "What time do you wake up?", answer: "I wake up at 6 AM.", nepali: "तपाईं कति बजे उठ्नुहुन्छ? - म बिहान ६ बजे उठ्छु।" },
+    { category: "daily", question: "What do you eat for breakfast?", answer: "I eat tea and bread.", nepali: "बिहानको खाजामा के खानुहुन्छ? - म चिया र रोटी खान्छु।" },
+    { category: "daily", question: "Do you exercise daily?", answer: "Yes, I walk 30 minutes.", nepali: "के तपाईं दैनिक व्यायाम गर्नुहुन्छ? - हो, ३० मिनेट हिँड्छु।" },
+    { category: "daily", question: "What time do you go to school?", answer: "I go at 8 AM.", nepali: "स्कूल कति बजे जानुहुन्छ? - बिहान ८ बजे।" },
+    { category: "daily", question: "How do you go to work?", answer: "I go by bus.", nepali: "काममा कसरी जानुहुन्छ? - बसबाट जान्छु।" },
+    { category: "daily", question: "What do you do in the evening?", answer: "I watch TV and study.", nepali: "साँझमा के गर्नुहुन्छ? - टिभी हेर्छु र पढ्छु।" },
+    { category: "daily", question: "What time do you sleep?", answer: "I sleep at 10 PM.", nepali: "कति बजे सुत्नुहुन्छ? - राति १० बजे।" },
+    { category: "daily", question: "How many hours do you study?", answer: "I study 2 hours daily.", nepali: "कति घण्टा पढ्नुहुन्छ? - दैनिक २ घण्टा।" },
+    { category: "daily", question: "Do you like cooking?", answer: "Yes, I enjoy cooking.", nepali: "पकाउन मन पर्छ? - हो, मलाई मन पर्छ।" },
+    { category: "daily", question: "What do you do on weekends?", answer: "I meet my friends.", nepali: "सप्ताहन्तमा के गर्नुहुन्छ? - साथीहरू भेट्छु।" },
+    { category: "daily", question: "What's your morning routine?", answer: "I wake up, meditate for 10 minutes, then have tea.", nepali: "तपाईंको बिहानको दिनचर्या के हो? - म उठ्छु, १० मिनेट ध्यान गर्छु, त्यसपछि चिया पिउँछु।" },
+    { category: "daily", question: "Do you take a shower in the morning or night?", answer: "I prefer morning showers. It wakes me up.", nepali: "तपाईं बिहान नुहाउनुहुन्छ कि राति? - म बिहान नुहाउन रुचाउँछु। यसले मलाई उठाउँछ।" },
+    { category: "daily", question: "What do you usually eat for lunch?", answer: "I usually eat rice with vegetables and lentils.", nepali: "तपाईं सामान्यतया दिउँसोको खानामा के खानुहुन्छ? - म सामान्यतया तरकारी र दालसहित भात खान्छु।" },
+    { category: "daily", question: "Do you take any breaks during work?", answer: "Yes, I take a 15-minute break every 2 hours.", nepali: "के तपाईं कामको बीचमा ब्रेक लिनुहुन्छ? - हो, म हरेक २ घण्टामा १५ मिनेट ब्रेक लिन्छु।" },
+    { category: "daily", question: "What time do you start working?", answer: "I start at 8:30 AM sharp.", nepali: "तपाईं कति बजे काम सुरु गर्नुहुन्छ? - म ठीक बिहान ८:३० बजे सुरु गर्छु।" },
+    { category: "daily", question: "Do you listen to music while working?", answer: "Sometimes, it helps me focus better.", nepali: "के तपाईं काम गर्दा संगीत सुन्नुहुन्छ? - कहिलेकाहीँ, यसले मलाई राम्रोसँग ध्यान केन्द्रित गर्न मद्दत गर्छ।" },
+    { category: "daily", question: "How do you relax after work?", answer: "I watch a movie or read a book.", nepali: "काम पछि तपाईं कसरी आराम गर्नुहुन्छ? - म चलचित्र हेर्छु वा किताब पढ्छु।" },
+    { category: "daily", question: "What's the first thing you do after waking up?", answer: "I drink a glass of warm water.", nepali: "उठेपछि तपाईं पहिले के गर्नुहुन्छ? - म एक गिलास न्यानो पानी पिउँछु।" },
+    { category: "daily", question: "Do you plan your day ahead?", answer: "Yes, I make a to-do list every night.", nepali: "के तपाईं आफ्नो दिन पहिले नै योजना बनाउनुहुन्छ? - हो, म हरेक राति गर्नुपर्ने कामको सूची बनाउँछु।" },
+    { category: "daily", question: "How much water do you drink daily?", answer: "I try to drink at least 2 liters.", nepali: "तपाईं दैनिक कति पानी पिउनुहुन्छ? - म कम्तीमा २ लिटर पिउने प्रयास गर्छु।" },
+    { category: "daily", question: "Do you eat junk food?", answer: "Sometimes, but I try to eat healthy.", nepali: "के तपाईं जंक फूड खानुहुन्छ? - कहिलेकाहीँ, तर म स्वस्थ खाने प्रयास गर्छु।" },
+    { category: "daily", question: "What's your favorite time of day?", answer: "Evening time, because I meet my family.", nepali: "तपाईंको मनपर्ने दिनको समय कुन हो? - साँझको समय, किनभने म आफ्नो परिवारसँग भेट्छु।" },
+    { category: "daily", question: "Do you take naps during the day?", answer: "Rarely, only when I feel very tired.", nepali: "के तपाईं दिनमा झपकी लिनुहुन्छ? - विरलै, जब म धेरै थकित महसुस गर्छु तब मात्र।" },
+    { category: "daily", question: "What do you do before sleeping?", answer: "I read for 30 minutes and then turn off the lights.", nepali: "सुत्नु अघि तपाईं के गर्नुहुन्छ? - म ३० मिनेट पढ्छु र त्यसपछि बत्ती निभाउँछु।" },
+    { category: "daily", question: "Do you use social media daily?", answer: "Yes, I check Instagram and Facebook once a day.", nepali: "के तपाईं दैनिक सामाजिक सञ्जाल प्रयोग गर्नुहुन्छ? - हो, म दिनको एक पटक इन्स्टाग्राम र फेसबुक हेर्छु।" },
+    // Travel (8)
+    { category: "travel", question: "Where is the bus stop?", answer: "Near the market, go straight.", nepali: "बस स्टप कहाँ छ? - बजार नजिक, सीधा जानुहोस्।" },
+    { category: "travel", question: "How far is the airport?", answer: "10 kilometers from here.", nepali: "एयरपोर्ट कति टाढा छ? - १० किलोमिटर।" },
+    { category: "travel", question: "Is there a hotel nearby?", answer: "Yes, 5 minutes away.", nepali: "नजिकै होटल छ? - हो, ५ मिनेट टाढा।" },
+    { category: "travel", question: "How much is the taxi fare?", answer: "About 500 rupees.", nepali: "ट्याक्सी भाडा कति? - करिब ५०० रुपैयाँ।" },
+    { category: "travel", question: "Do you like travelling?", answer: "Yes, I love exploring.", nepali: "यात्रा गर्न मन पर्छ? - हो, मलाई मन पर्छ।" },
+    { category: "travel", question: "Where did you go last holiday?", answer: "I went to Pokhara.", nepali: "पछिल्लो बिदा कहाँ जानुभयो? - पोखरा गएँ।" },
+    { category: "travel", question: "Is this seat taken?", answer: "No, it's free.", nepali: "यो सिट खाली छ? - हो, खाली छ।" },
+    { category: "travel", question: "What time does the train leave?", answer: "At 7 PM.", nepali: "रेल कति बजे छुट्छ? - राति ७ बजे।" },
+    // AIRPORT & FLIGHT (8 questions)
+{ category: "travel", question: "I am from Nepal. This is my first time flying abroad. Can you help me?", answer: "Of course! Welcome. Please show me your passport and ticket. I will guide you to the correct gate.", nepali: "म नेपालबाट हुँ। यो मेरो पहिलो पटक विदेश उडान हो। के तपाईं मलाई मद्दत गर्न सक्नुहुन्छ? - पक्कै! स्वागत छ। कृपया मलाई तपाईंको पासपोर्ट र टिकट देखाउनुहोस्। म तपाईंलाई सही गेटमा गाइड गर्छु।" },
+{ category: "travel", question: "Where do I collect my luggage after landing?", answer: "Follow the 'Baggage Claim' signs. Look for your flight number on the screens above the carousels.", nepali: "अवतरण पछि म आफ्नो सामान कहाँ लिन सक्छु? - 'ब्यागेज क्लेम' संकेतहरू पछ्याउनुहोस्। कारुसेलहरू माथिको स्क्रिनमा आफ्नो उडान नम्बर हेर्नुहोस्।" },
+{ category: "travel", question: "My flight is delayed. What should I do?", answer: "Stay near your gate and listen for announcements. The airline may provide meal vouchers for long delays.", nepali: "मेरो उडान ढिलो भयो। मैले के गर्नुपर्छ? - आफ्नो गेट नजिकै बस्नुहोस् र घोषणाहरू सुन्नुहोस्। लामो ढिलाइको लागि एयरलाइनले खाना भाउचर दिन सक्छ।" },
+{ category: "travel", question: "Do I need to fill out any forms before landing?", answer: "Yes, you will receive a customs declaration form. Fill it with your passport details and what you are bringing.", nepali: "के मैले अवतरण अघि कुनै फारम भर्नुपर्छ? - हो, तपाईंले भन्सार घोषणा फारम प्राप्त गर्नुहुनेछ। यो आफ्नो पासपोर्ट विवरण र तपाईं के ल्याउँदै हुनुहुन्छ भनेर भर्नुहोस्।" },
+{ category: "travel", question: "Where is the immigration counter?", answer: "Go straight after you get off the plane. You will see signs saying 'Passport Control' or 'Immigration'.", nepali: "अध्यागमन काउन्टर कहाँ छ? - विमानबाट ओर्लिएपछि सीधा जानुहोस्। तपाईंले 'पासपोर्ट कन्ट्रोल' वा 'इमिग्रेसन' भन्ने संकेतहरू देख्नुहुनेछ।" },
+{ category: "travel", question: "Can I take Nepali food items like ghee or pickles in my checked luggage?", answer: "Yes, solid foods are generally allowed. However, liquids over 100ml must be in checked luggage, not carry-on.", nepali: "के म नेपाली खाना सामान जस्तै घ्यू वा अचार आफ्नो चेक गरिएको सामानमा लैजान सक्छु? - हो, ठोस खाना सामान्यतया अनुमति छ। यद्यपि, १०० मिलीलीटर भन्दा बढी तरल पदार्थ चेक गरिएको सामानमा हुनुपर्छ, हातको सामानमा होइन।" },
+{ category: "travel", question: "I missed my connecting flight. What do I do?", answer: "Go to your airline's transfer desk immediately. They will rebook you on the next available flight at no extra cost.", nepali: "मैले मेरो जोड्ने उडान छुटाएँ। म के गरौं? - तुरुन्तै आफ्नो एयरलाइनको ट्रान्सफर डेस्कमा जानुहोस्। उनीहरूले तपाईंलाई कुनै अतिरिक्त लागत बिना अर्को उपलब्ध उडानमा पुन: बुक गर्नेछन्।" },
+{ category: "travel", question: "Is there a place to exchange currency at the airport?", answer: "Yes, there are currency exchange booths in the arrivals area. You can also use ATMs to withdraw local money.", nepali: "के एयरपोर्टमा मुद्रा सटही गर्ने ठाउँ छ? - हो, आगमन क्षेत्रमा मुद्रा सटही बुथहरू छन्। तपाईं स्थानीय पैसा निकाल्न ATM पनि प्रयोग गर्न सक्नुहुन्छ।" },
+
+// HOTEL & ACCOMMODATION (7 questions)
+{ category: "travel", question: "I have a hotel reservation. How do I check in?", answer: "Go to the front desk. Tell them your name and show your passport. They will give you your room key.", nepali: "मसँग होटल आरक्षण छ। म कसरी चेक इन गर्छु? - फ्रन्ट डेस्कमा जानुहोस्। उनीहरूलाई आफ्नो नाम भन्नुहोस् र पासपोर्ट देखाउनुहोस्। उनीहरूले तपाईंलाई तपाईंको कोठाको साँचो दिनेछन्।" },
+{ category: "travel", question: "What time is checkout? Can I get a late checkout?", answer: "Standard checkout is 11 AM. Late checkout until 2 PM may cost half a day's rate. Please ask at the front desk.", nepali: "चेकआउट कति बजे हो? के म ढिलो चेकआउट पाउन सक्छु? - मानक चेकआउट बिहान ११ बजे हो। दिउँसो २ बजेसम्म ढिलो चेकआउटको लागि आधा दिनको दर लाग्न सक्छ। कृपया फ्रन्ट डेस्कमा सोध्नुहोस्।" },
+{ category: "travel", question: "The room is too cold. How do I adjust the temperature?", answer: "Use the thermostat on the wall. If that doesn't work, call the front desk and ask for extra blankets or a room change.", nepali: "कोठा धेरै चिसो छ। म तापक्रम कसरी समायोजन गर्छु? - पर्खालमा रहेको थर्मोस्ट्याट प्रयोग गर्नुहोस्। यदि त्यसले काम गरेन भने, फ्रन्ट डेस्कमा फोन गर्नुहोस् र अतिरिक्त कम्बल वा कोठा परिवर्तनको लागि सोध्नुहोस्।" },
+{ category: "travel", question: "Does the hotel provide free breakfast?", answer: "Yes, breakfast is included from 7 AM to 10 AM in the restaurant on the ground floor. Just show your room key.", nepali: "के होटलले नि:शुल्क बिहानको खाना उपलब्ध गराउँछ? - हो, बिहानको खाना भुइँ तलाको रेस्टुरेन्टमा बिहान ७ बजेदेखि १० बजेसम्म समावेश छ। केवल आफ्नो कोठाको साँचो देखाउनुहोस्।" },
+{ category: "travel", question: "I need a taxi to the city center. Can you call one for me?", answer: "Sure. The front desk can call a registered taxi. The fare to the city center is approximately $25.", nepali: "मलाई सहर केन्द्र जान ट्याक्सी चाहियो। के तपाईं मेरो लागि एउटा बोलाउन सक्नुहुन्छ? - पक्कै। फ्रन्ट डेस्कले दर्ता गरिएको ट्याक्सी बोलाउन सक्छ। सहर केन्द्रको भाडा लगभग $२५ छ।" },
+{ category: "travel", question: "Is there free Wi-Fi in the hotel?", answer: "Yes, Wi-Fi is free for guests. The network name is your room number and the password is at the back of your room key card.", nepali: "के होटलमा नि:शुल्क वाइफाइ छ? - हो, वाइफाइ पाहुनाहरूको लागि नि:शुल्क छ। नेटवर्क नाम तपाईंको कोठा नम्बर हो र पासवर्ड तपाईंको कोठाको कुञ्जी कार्डको पछाडि छ।" },
+{ category: "travel", question: "I lost my room key. What should I do?", answer: "Don't panic. Go to the front desk with your ID. They will deactivate the lost key and give you a new one.", nepali: "मैले मेरो कोठाको साँचो हराएँ। मैले के गर्नुपर्छ? - आत्तिनुहोस् न। आफ्नो ID सहित फ्रन्ट डेस्कमा जानुहोस्। उनीहरूले हराएको साँचो निष्क्रिय गर्नेछन् र तपाईंलाई नयाँ दिनेछन्।" },
+
+// SIGHTSEEING & LOCAL TRANSPORT (6 questions)
+{ category: "travel", question: "I want to visit famous places. Can you recommend some?", answer: "Definitely! Visit the central museum, the old town square, and the botanical garden. They are all accessible by metro.", nepali: "म प्रसिद्ध ठाउँहरू भ्रमण गर्न चाहन्छु। के तपाईं केही सिफारिस गर्न सक्नुहुन्छ? - पक्कै पनि! केन्द्रीय संग्रहालय, पुरानो सहर वर्ग, र वनस्पति बगैंचा भ्रमण गर्नुहोस्। ती सबै मेट्रो द्वारा पहुँचयोग्य छन्।" },
+{ category: "travel", question: "How do I buy a metro/bus ticket?", answer: "You can buy tickets from the vending machines at the station. They accept coins and cards. A single ride costs $2.50.", nepali: "म कसरी मेट्रो/बस टिकट किन्न सक्छु? - तपाईं स्टेशनको भेन्डिङ मेसिनबाट टिकट किन्न सक्नुहुन्छ। तिनीहरूले सिक्का र कार्ड स्वीकार गर्छन्। एक यात्राको लागि $२.५० लाग्छ।" },
+{ category: "travel", question: "Is it safe to walk alone at night in this city?", answer: "The city center is generally safe, but avoid dark alleys and parks after 10 PM. Take a taxi if you feel uncomfortable.", nepali: "के यो सहरमा राति एक्लै हिँड्न सुरक्षित छ? - सहर केन्द्र सामान्यतया सुरक्षित छ, तर राति १० बजे पछि अँध्यारो गल्ली र पार्कहरूबाट बच्नुहोस्। यदि तपाईं असहज महसुस गर्नुहुन्छ भने ट्याक्सी लिनुहोस्।" },
+{ category: "travel", question: "Can I take photos inside the museum?", answer: "Flash photography is not allowed, but you can take photos without flash. Some special exhibits may have no-photo policies.", nepali: "के म संग्रहालय भित्र फोटो खिच्न सक्छु? - फ्ल्यास फोटोग्राफी अनुमति छैन, तर तपाईं फ्ल्यास बिना फोटो खिच्न सक्नुहुन्छ। केही विशेष प्रदर्शनीहरूमा फोटो-रहित नीति हुन सक्छ।" },
+{ category: "travel", question: "What is the best way to get to the airport from the city?", answer: "The airport express train takes 30 minutes and costs $5. Taxis cost around $30 but take the same time during non-rush hours.", nepali: "सहरबाट एयरपोर्ट जाने उत्तम तरिका के हो? - एयरपोर्ट एक्सप्रेस ट्रेनले ३० मिनेट लिन्छ र $५ लाग्छ। ट्याक्सी $३० जति लाग्छ तर गैर-व्यस्त समयमा उही समय लिन्छ।" },
+{ category: "travel", question: "Do I need to tip at restaurants here?", answer: "Tipping is not mandatory but appreciated. 10-15% is standard if service was good. Check if service charge is already added to your bill.", nepali: "के मैले यहाँ रेस्टुरेन्टहरूमा टिप दिनुपर्छ? - टिप दिनु अनिवार्य होइन तर सराहना गरिन्छ। यदि सेवा राम्रो थियो भने १०-१५% मानक हो। सेवा शुल्क तपाईंको बिलमा पहिले नै थपिएको छ कि जाँच गर्नुहोस्।" },
+
+// CULTURAL DIFFERENCES & COMMUNICATION (5 questions)
+{ category: "travel", question: "I don't speak English very well. How can I communicate?", answer: "Use a translation app on your phone. Point to pictures or write things down. Most people are patient and will try to understand you.", nepali: "म धेरै राम्रो अंग्रेजी बोल्दिन। म कसरी कुराकानी गर्न सक्छु? - आफ्नो फोनमा अनुवाद एप प्रयोग गर्नुहोस्। तस्बिरहरू औंल्याउनुहोस् वा चीजहरू लेख्नुहोस्। अधिकांश मानिसहरू धैर्यवान छन् र तपाईंलाई बुझ्न प्रयास गर्नेछन्।" },
+{ category: "travel", question: "Is it rude to eat on public transport here?", answer: "Yes, eating and drinking (except water) is generally not allowed on buses and trains. There are fines for violating this rule.", nepali: "के यहाँ सार्वजनिक यातायातमा खानु अशिष्टता हो? - हो, बस र ट्रेनहरूमा सामान्यतया खाने र पिउने (पानी बाहेक) अनुमति छैन। यो नियम उल्लङ्घन गर्नुको लागि जरिवाना छ।" },
+{ category: "travel", question: "What local customs should I be aware of?", answer: "Remove shoes before entering homes and temples. Greet people with a bow or handshake. Avoid touching someone's head.", nepali: "मैले कस्ता स्थानीय चलनहरू बारे जान्नुपर्छ? - घर र मन्दिरहरूमा प्रवेश गर्नु अघि जुत्ता हटाउनुहोस्। ढोग वा ह्यान्डशेकले मानिसहरूलाई अभिवादन गर्नुहोस्। कसैको टाउको छुनबाट बच्नुहोस्।" },
+{ category: "travel", question: "How do I say 'thank you' and 'hello' in the local language?", answer: "Hello is 'Bonjour' in French, 'Hola' in Spanish. Thank you is 'Merci' in French, 'Gracias' in Spanish. Learn a few basic words before traveling.", nepali: "म स्थानीय भाषामा 'धन्यवाद' र 'नमस्ते' कसरी भन्न सक्छु? - फ्रेन्चमा 'बोनजोर', स्पेनिसमा 'ओला'। फ्रेन्चमा धन्यवाद 'मर्सी', स्पेनिसमा 'ग्रासियास'। यात्रा गर्नु अघि केही आधारभूत शब्दहरू सिक्नुहोस्।" },
+{ category: "travel", question: "What if someone is being rude to me because I am a foreigner?", answer: "Stay calm and walk away. Find a safe place like a shop or hotel. If needed, call the tourist police. Most people are friendly.", nepali: "यदि कोही म विदेशी हुँ भन्दै मसँग असभ्य व्यवहार गरिरहेको छ भने के गर्ने? - शान्त रहनुहोस् र टाढा हिँड्नुहोस्। पसल वा होटल जस्तो सुरक्षित ठाउँ खोज्नुहोस्। आवश्यक परेमा, पर्यटक प्रहरीलाई कल गर्नुहोस्। अधिकांश मानिसहरू मिलनसार छन्।" },
+
+// EMERGENCY ABROAD & RETURNING HOME (4 questions)
+{ category: "emergency", question: "I lost my passport. What should I do?", answer: "Go to your country's embassy immediately. Report the loss to local police first. They will help you get an emergency travel document.", nepali: "मैले मेरो पासपोर्ट हराएँ। मैले के गर्नुपर्छ? - तुरुन्तै आफ्नो देशको दूतावास जानुहोस्। पहिले स्थानीय प्रहरीलाई हराएको रिपोर्ट गर्नुहोस्। उनीहरूले तपाईंलाई आपत्कालीन यात्रा कागजात प्राप्त गर्न मद्दत गर्नेछन्।" },
+{ category: "emergency", question: "I feel sick. Where is the nearest hospital?", answer: "There is a 24-hour clinic two blocks away on Main Street. I can call an ambulance for you if it's serious. Ambulance number is 911 here.", nepali: "मलाई बिरामी लाग्दै छ। सबैभन्दा नजिकको अस्पताल कहाँ छ? - मेन स्ट्रीटमा दुई ब्लक टाढा २४ घण्टे क्लिनिक छ। यदि यो गम्भीर छ भने म तपाईंको लागि एम्बुलेन्स कल गर्न सक्छु। यहाँ एम्बुलेन्स नम्बर ९११ हो।" },
+{ category: "travel", question: "What souvenirs can I bring back to Nepal?", answer: "Local crafts, chocolates, clothes, and electronics are popular. Check customs limits for alcohol and tobacco. Avoid fresh food and plants.", nepali: "म नेपालमा के स्मृति चिन्ह ल्याउन सक्छु? - स्थानीय हस्तशिल्प, चकलेट, कपडा, र इलेक्ट्रोनिक्स लोकप्रिय छन्। रक्सी र चुरोटको लागि भन्सार सीमा जाँच गर्नुहोस्। ताजा खाना र बिरुवाहरूबाट बच्नुहोस्।" },
+{ category: "travel", question: "How much foreign currency can I take back to Nepal?", answer: "You can bring up to $5,000 USD or equivalent without declaration. Amounts above that must be declared at customs.", nepali: "म नेपालमा कति विदेशी मुद्रा लैजान सक्छु? - तपाईं घोषणा बिना $५,००० USD वा सो बराबर लैजान सक्नुहुन्छ। त्यो भन्दा माथिको रकम भन्सारमा घोषणा गर्नुपर्छ।" },
+    // Shopping (6)
+    { category: "shopping", question: "How much does this cost?", answer: "200 rupees.", nepali: "मूल्य कति हो? - २०० रुपैयाँ।" },
+    { category: "shopping", question: "Can I get a discount?", answer: "Sorry, price is fixed.", nepali: "छुट पाउन सक्छु? - माफ गर्नुहोस्, मूल्य तय छ।" },
+    { category: "shopping", question: "Do you accept credit card?", answer: "Yes, we accept cards.", nepali: "क्रेडिट कार्ड लिनुहुन्छ? - हो।" },
+    { category: "shopping", question: "What is your favorite food?", answer: "I love momo.", nepali: "मनपर्ने खाना? - मोमो।" },
+    { category: "shopping", question: "Can I try this on?", answer: "Yes, changing room there.", nepali: "लगाएर हेर्न सक्छु? - हो, कोठा त्यता छ।" },
+    { category: "shopping", question: "Do you have this in blue?", answer: "Yes, we have blue.", nepali: "नीलो रंगमा छ? - हो।" },
+    { category: "shopping", question: "What's your favorite Nepali dish?", answer: "I love dal bhat with ghee, pickles, and crispy papad.", nepali: "तपाईंको मनपर्ने नेपाली खाना के हो? - मलाई घ्यू, अचार र कुरकुरे पापडसँग दाल भात मन पर्छ।" },
+{ category: "shopping", question: "Is this restaurant vegetarian-friendly?", answer: "Yes, we have a separate vegetarian menu and vegan options too.", nepali: "के यो रेस्टुरेन्ट शाकाहारी मैत्री छ? - हो, हामीसँग छुट्टै शाकाहारी मेनु र शाकाहारी विकल्पहरू पनि छन्।" },
+{ category: "shopping", question: "What's the spiciest dish on the menu?", answer: "Our 'Phaal Curry' is extremely spicy. Only order if you can handle heat!", nepali: "मेनुमा सबैभन्दा मसलादार परिकार के हो? - हाम्रो 'फाल करी' अत्यन्त मसलादार छ। तातो सहन सक्नुहुन्छ भने मात्र अर्डर गर्नुहोस्!" },
+{ category: "shopping", question: "Do you serve alcohol?", answer: "Yes, we have a full bar with local and imported beers and wines.", nepali: "के तपाईं रक्सी पस्कनुहुन्छ? - हो, हामीसँग स्थानीय र आयातित बियर र वाइनको पूर्ण बार छ।" },
+{ category: "shopping", question: "Can I get this dish with less oil?", answer: "Of course, we can prepare it with less oil upon request.", nepali: "के म यो परिकार कम तेलमा पाउन सक्छु? - पक्कै, हामी अनुरोधमा कम तेलमा तयार गर्न सक्छौं।" },
+{ category: "shopping", question: "What's today's special?", answer: "Today's special is grilled fish with lemon butter sauce and herb rice.", nepali: "आजको विशेष के हो? - आजको विशेष भनेको कागती बटर सस र हर्ब राइससँग ग्रिल गरिएको माछा हो।" },
+{ category: "shopping", question: "Is there a kids' menu?", answer: "Yes, for children under 12 we have smaller portions and fun options.", nepali: "के बालबालिकाको मेनु छ? - हो, १२ वर्षमुनिका बालबालिकाको लागि हामीसँग सानो भाग र रमाइला विकल्पहरू छन्।" },
+{ category: "shopping", question: "How long is the wait for a table?", answer: "About 20-25 minutes right now. Would you like to wait or come back later?", nepali: "टेबलको लागि कति समय पर्खनु पर्छ? - अहिले करिब २०-२५ मिनेट। के तपाईं पर्खनुहुन्छ वा पछि आउनुहुन्छ?" },
+{ category: "shopping", question: "Do you deliver food?", answer: "Yes, we deliver within 5 kilometers. You can order through our app or phone.", nepali: "के तपाईं खाना डेलिभरी गर्नुहुन्छ? - हो, हामी ५ किलोमिटर भित्र डेलिभरी गर्छौं। तपाईं हाम्रो एप वा फोन मार्फत अर्डर गर्न सक्नुहुन्छ।" },
+{ category: "shopping", question: "Is the water safe to drink here?", answer: "We serve filtered and purified water. Bottled water is also available.", nepali: "के यहाँको पानी पिउन सुरक्षित छ? - हामी फिल्टर गरिएको र शुद्ध पानी पस्कन्छौं। बोतलको पानी पनि उपलब्ध छ।" },
+{ category: "shopping", question: "What's the most popular dessert?", answer: "Our homemade apple pie with vanilla ice cream is a customer favorite.", nepali: "सबैभन्दा लोकप्रिय मिठाई के हो? - हाम्रो घरको बनेको भ्यानिला आइसक्रिमसहितको एप्पल पाइ ग्राहकको मनपर्ने हो।" },
+{ category: "shopping", question: "Can you pack the leftovers for me?", answer: "Yes, I'll bring a takeout box. Would you like a bag as well?", nepali: "के तपाईं बाँकी खाना मेरो लागि प्याक गरिदिन सक्नुहुन्छ? - हो, म टेकआउट बक्स ल्याउँछु। के झोला पनि चाहिन्छ?" },
+{ category: "shopping", question: "Does this contain nuts? I have an allergy.", answer: "Thank you for telling us. This dish does not contain nuts, but we can double-check with the chef.", nepali: "के यसमा नट्स छन्? मलाई एलर्जी छ। - हामीलाई भन्नुभएकोमा धन्यवाद। यो परिकारमा नट्स छैन, तर हामी शेफसँग दोहोरो जाँच गर्न सक्छौं।" },
+{ category: "shopping", question: "Do you have breakfast menu?", answer: "Yes, we serve breakfast from 7 AM to 11 AM. Try our masala omelet!", nepali: "के तपाईंसँग बिहानको खानाको मेनु छ? - हो, हामी बिहान ७ बजेदेखि ११ बजेसम्म बिहानको खाना पस्कन्छौं। हाम्रो मसला अमलेट प्रयास गर्नुहोस्!" },
+{ category: "shopping", question: "What payment methods do you accept?", answer: "We accept cash, credit/debit cards, and mobile payments like eSewa and Khalti.", nepali: "तपाईं कुन भुक्तानी विधिहरू स्वीकार गर्नुहुन्छ? - हामी नगद, क्रेडिट/डेबिट कार्ड, र eSewa र Khalti जस्ता मोबाइल भुक्तानीहरू स्वीकार गर्छौं।" },
+    // Emergency (7)
+    { category: "emergency", question: "Can you help me?", answer: "Of course! What do you need?", nepali: "मद्दत गर्न सक्नुहुन्छ? - पक्कै! के चाहियो?" },
+    { category: "emergency", question: "I am lost. Can you guide me?", answer: "Sure, where do you want to go?", nepali: "म हराएको छु, बाटो देखाउनुहुन्छ? - कहाँ जाने?" },
+    { category: "emergency", question: "Call the police!", answer: "I will call immediately.", nepali: "प्रहरी बोलाउनुहोस्! - तुरुन्तै बोलाउँछु।" },
+    { category: "emergency", question: "I need a doctor.", answer: "There is a hospital nearby.", nepali: "डाक्टर चाहियो। - नजिकै अस्पताल छ।" },
+    { category: "emergency", question: "I don't understand. Please speak slowly.", answer: "Sorry, I will speak slowly.", nepali: "बुझिन, बिस्तारै बोल्नुहोस्। - माफ गर्नुहोस्, बिस्तारै बोल्छु।" },
+    { category: "emergency", question: "Where is the restroom?", answer: "On the left, next to stairs.", nepali: "शौचालय कहाँ छ? - बायाँतिर, सिँढीको छेउमा।" },
+    { category: "emergency", question: "Is it safe here?", answer: "Yes, this area is safe.", nepali: "सुरक्षित छ? - हो, सुरक्षित छ।" },
+    
+    // ========== NEW: PATIENT & NURSE (8 questions) ==========
+    { category: "patient", question: "Nurse, I have a fever. What should I do?", answer: "Please rest and drink plenty of water. I will check your temperature.", nepali: "नर्स, मलाई ज्वरो छ। के गरौं? - कृपया आराम गर्नुहोस् र धेरै पानी पिउनुहोस्। म तापक्रम नाप्छु।" },
+    { category: "patient", question: "Can you give me medicine for pain?", answer: "Yes, the doctor has prescribed painkillers. I will bring them.", nepali: "के तपाईं मलाई दुखाइको औषधि दिन सक्नुहुन्छ? - हो, डाक्टरले दुखाइको औषधि लेखेका छन्। म ल्याउँछु।" },
+    { category: "patient", question: "What time should I take this medicine?", answer: "Take it after breakfast and dinner, twice a day.", nepali: "यो औषधि कति बजे खानुपर्छ? - बिहानको खाजा र रातीको खाना पछि, दिनको दुई पटक।" },
+    { category: "patient", question: "Nurse, I feel dizzy. Can you help me?", answer: "Please lie down slowly. I will call the doctor immediately.", nepali: "नर्स, मलाई टाउको घुमिरहेको छ। मद्दत गर्नुहुन्छ? - कृपया बिस्तारै सुत्नुहोस्। म तुरुन्तै डाक्टर बोलाउँछु।" },
+    { category: "patient", question: "Can I drink water before surgery?", answer: "No, please do not eat or drink anything for 6 hours before surgery.", nepali: "के म शल्यक्रिया अघि पानी पिउन सक्छु? - होइन, कृपया शल्यक्रिया भन्दा ६ घण्टा अघि केही नखानुहोस् नपिउनुहोस्।" },
+    { category: "patient", question: "How is my blood pressure?", answer: "Your blood pressure is normal now. Keep taking your medicine.", nepali: "मेरो रक्तचाप कस्तो छ? - तपाईंको रक्तचाप अहिले सामान्य छ। औषधि खान जारी राख्नुहोस्।" },
+    { category: "patient", question: "Nurse, can you adjust my bed, please?", answer: "Of course. Is this height comfortable for you?", nepali: "नर्स, कृपया मेरो ओछ्यान समायोजन गरिदिनुहोस्? - पक्कै। के यो उचाइ तपाईंलाई आरामदायक छ?" },
+    { category: "patient", question: "When will the doctor visit?", answer: "The doctor will see you in about one hour. Please rest.", nepali: "डाक्टर कहिले आउनुहुन्छ? - डाक्टर करिब एक घण्टामा आउनुहुन्छ। कृपया आराम गर्नुहोस्।" },
+    { category: "patient", question: "Nurse, I feel nauseous. What should I do?", answer: "Please sit up and take slow deep breaths. I will get you some medicine.", nepali: "नर्स, मलाई वाकवाकी लाग्दै छ। के गरौं? - कृपया उठेर बस्नुहोस् र ढिलो गहिरो सास फेर्नुहोस्। म तपाईंलाई औषधि ल्याउँछु।" },
+{ category: "patient", question: "Can you help me go to the bathroom?", answer: "Of course. Let me get a wheelchair for your safety.", nepali: "के तपाईं मलाई शौचालय जान मद्दत गर्न सक्नुहुन्छ? - पक्कै। तपाईंको सुरक्षाको लागि म व्हीलचेयर ल्याउँछु।" },
+{ category: "patient", question: "When will my test results come?", answer: "The results should be ready by tomorrow afternoon.", nepali: "मेरो परीक्षणको नतिजा कहिले आउँछ? - नतिजा भोलि दिउँसोसम्म तयार हुनुपर्छ।" },
+{ category: "patient", question: "Nurse, I can't sleep. Can you help?", answer: "I can give you a mild sleeping pill if the doctor approves.", nepali: "नर्स, म सुत्न सक्दिन। के तपाईं मद्दत गर्न सक्नुहुन्छ? - यदि डाक्टरले स्वीकृत गर्नुहुन्छ भने म तपाईंलाई हल्का निद्राको चक्की दिन सक्छु।" },
+{ category: "patient", question: "Is visiting time over?", answer: "Yes, visitors must leave by 8 PM. Your family can come tomorrow at 10 AM.", nepali: "के भेट्ने समय सकियो? - हो, आगन्तुकहरू राति ८ बजेसम्म जानुपर्छ। तपाईंको परिवार भोलि बिहान १० बजे आउन सक्छ।" },
+{ category: "patient", question: "Can I have another blanket? It's cold.", answer: "Sure. Here is a warm blanket for you.", nepali: "के म अर्को कम्बल पाउन सक्छु? चिसो छ। - पक्कै। यहाँ तपाईंको लागि न्यानो कम्बल छ।" },
+{ category: "patient", question: "What is my room number?", answer: "You are in Room 204 on the second floor.", nepali: "मेरो कोठा नम्बर के हो? - तपाईं दोस्रो तल्लाको कोठा २०४ मा हुनुहुन्छ।" },
+{ category: "patient", question: "Nurse, I dropped my water glass.", answer: "Don't worry. I will clean it up and bring you fresh water.", nepali: "नर्स, मेरो पानीको गिलास खस्यो। - चिन्ता नलिनुहोस्। म यसलाई सफा गर्छु र तपाईंलाई ताजा पानी ल्याउँछु।" },
+{ category: "patient", question: "Can you call my daughter for me?", answer: "Yes, what is her phone number? I will call her right now.", nepali: "के तपाईं मेरी छोरीलाई मेरो लागि फोन गर्न सक्नुहुन्छ? - हो, उहाँको फोन नम्बर के हो? म अहिले नै उहाँलाई फोन गर्छु।" },
+{ category: "patient", question: "How often will you check my blood pressure?", answer: "I will check it every 4 hours, including during the night.", nepali: "तपाईंले मेरो रक्तचाप कति पटक जाँच गर्नुहुन्छ? - म राति सहित हरेक ४ घण्टामा जाँच गर्छु।" },
+{ category: "patient", question: "I need a bedpan, please.", answer: "Certainly. I will bring it to you immediately.", nepali: "मलाई बेडप्यान चाहियो, कृपया। - पक्कै। म तुरुन्तै तपाईंकहाँ ल्याउँछु।" },
+{ category: "patient", question: "Can you lower the window? There's a draft.", answer: "Yes, I will close it partially. Let me know if you need anything else.", nepali: "के तपाईं झ्याल तल गर्न सक्नुहुन्छ? हावा आइरहेको छ। - हो, म यसलाई आंशिक रूपमा बन्द गर्छु। अरू केही चाहियो भने मलाई भन्नुहोस्।" },
+{ category: "patient", question: "What is the name of my doctor?", answer: "Your primary doctor is Dr. Sharma. He will visit you in the morning.", nepali: "मेरो डाक्टरको नाम के हो? - तपाईंको मुख्य डाक्टर डा. शर्मा हुन्। उहाँ बिहान तपाईंलाई भेट्न आउनुहुनेछ।" },
+{ category: "patient", question: "Can I have some fruit?", answer: "Let me check your diet plan. Yes, you can have an apple.", nepali: "के म केही फलफूल खान सक्छु? - म तपाईंको आहार योजना जाँच गर्छु। हो, तपाईं एउटा स्याउ खान सक्नुहुन्छ।" },
+{ category: "patient", question: "Nurse, I'm scared about my surgery tomorrow.", answer: "It's normal to feel nervous. The surgical team is excellent. You are in good hands.", nepali: "नर्स, म भोलिको शल्यक्रियाबाट डराएको छु। - घबराउनु सामान्य हो। शल्यक्रिया टोली उत्कृष्ट छ। तपाईं राम्रो हातमा हुनुहुन्छ।" },
+
+    // DOCTOR & PHARMACY (8 questions)
+    { category: "doctor", question: "Doctor, I have a headache and cough.", answer: "Let me check. You have a mild viral infection. I will prescribe medicine.", nepali: "डाक्टर, मलाई टाउको दुखाइ र खोकी छ। - म जाँच गर्छु। तपाईंलाई हल्का भाइरल संक्रमण छ। म औषधि लेखिदिन्छु।" },
+    { category: "doctor", question: "How many days should I take this antibiotic?", answer: "Take this for 5 days, three times a day after meals.", nepali: "यो एन्टिबायोटिक कति दिन खानुपर्छ? - ५ दिनसम्म, दिनको तीन पटक खाना पछि खानुहोस्।" },
+    { category: "doctor", question: "Do I need to do any tests?", answer: "Yes, I recommend a blood test and chest X-ray.", nepali: "के मलाई कुनै परीक्षण गर्नुपर्छ? - हो, म रगत परीक्षण र छातीको एक्स-रे सिफारिस गर्छु।" },
+    { category: "doctor", question: "Is my condition serious?", answer: "No, it's not serious. With proper medicine, you will recover soon.", nepali: "के मेरो अवस्था गम्भीर छ? - होइन, गम्भीर छैन। उचित औषधिले चाँडै निको हुनुहुन्छ।" },
+    { category: "doctor", question: "What food should I avoid?", answer: "Avoid oily, spicy food and cold drinks for a few days.", nepali: "कुन खाना नखानू भन्नुभएको छ? - केही दिन तेल, मसला र चिसो पेय पदार्थ नखानुहोस्।" },
+    { category: "pharmacy", question: "Do you have medicine for fever?", answer: "Yes, we have paracetamol. Do you have a prescription?", nepali: "ज्वरोको औषधि छ? - हो, प्यारासिटामोल छ। तपाईंसँग प्रिस्क्रिप्सन छ?" },
+    { category: "pharmacy", question: "What is the dosage for this syrup?", answer: "Take 10 ml twice a day. Shake well before use.", nepali: "यो सिरपको मात्रा कति हो? - दिनको दुई पटक १० मिलिलिटर खानुहोस्। प्रयोग गर्नु अघि राम्रोसँग चलाउनुहोस्।" },
+    { category: "doctor", question: "Can I go back to work tomorrow?", answer: "I advise you to take rest for 2 more days. Then you can go.", nepali: "के म भोलि काममा जान सक्छु? - म तपाईंलाई अरू २ दिन आराम गर्न सल्लाह दिन्छु। त्यसपछि जान सक्नुहुन्छ।" },
+{ category: "doctor", question: "Doctor, I have been coughing for two weeks.", answer: "That's concerning. I will order a chest X-ray to rule out infection.", nepali: "डाक्टर, मलाई दुई हप्तादेखि खोकी लागिरहेको छ। - त्यो चिन्ताजनक छ। म संक्रमणको सम्भावना हटाउन छातीको एक्स-रे अर्डर गर्छु।" },
+{ category: "doctor", question: "I have a rash on my arm. What could it be?", answer: "It might be an allergic reaction. Have you eaten anything unusual?", nepali: "मेरो हातमा दाग देखिएको छ। यो के हुन सक्छ? - यो एलर्जी प्रतिक्रिया हुन सक्छ। के तपाईंले कुनै असामान्य चीज खानुभएको छ?" },
+{ category: "doctor", question: "What are the side effects of this medicine?", answer: "Common side effects include drowsiness and dry mouth. Drink plenty of water.", nepali: "यस औषधिको साइड इफेक्ट के के हुन्? - सामान्य साइड इफेक्टमा निद्रा लाग्ने र मुख सुक्ने समावेश छ। प्रशस्त पानी पिउनुहोस्।" },
+{ category: "doctor", question: "Can I take this with other medications?", answer: "What other medications are you taking? Let me check for interactions.", nepali: "के म यो अरू औषधिसँग लिन सक्छु? - तपाईं अरू के के औषधि लिँदै हुनुहुन्छ? अन्तरक्रियाको लागि जाँच गरौं।" },
+{ category: "doctor", question: "Do I need surgery?", answer: "Not immediately. We will try medication first and see how you respond.", nepali: "के मलाई शल्यक्रिया चाहिन्छ? - तुरुन्तै होइन। हामी पहिले औषधि प्रयास गर्छौं र तपाईंको प्रतिक्रिया हेर्छौं।" },
+{ category: "doctor", question: "How long will recovery take?", answer: "About 2-3 weeks if you follow the treatment plan properly.", nepali: "निको हुन कति समय लाग्छ? - यदि तपाईंले उपचार योजना राम्ररी पालना गर्नुभयो भने करिब २-३ हप्ता।" },
+{ category: "doctor", question: "What vitamins should I take?", answer: "Based on your blood test, you need Vitamin D and B12 supplements.", nepali: "मैले के के भिटामिन लिनुपर्छ? - तपाईंको रगत परीक्षणको आधारमा, तपाईंलाई भिटामिन डी र बी१२ सप्लिमेन्ट चाहिन्छ।" },
+{ category: "pharmacy", question: "Do you have any natural remedies?", answer: "We have herbal teas for colds and ginger for nausea, all natural.", nepali: "के तपाईंसँग कुनै प्राकृतिक उपचार छ? - हामीसँग रुघाको लागि हर्बल चिया र वाकवाकीको लागि अदुवा छ, सबै प्राकृतिक।" },
+{ category: "pharmacy", question: "Is this available in generic brand?", answer: "Yes, the generic version is cheaper and equally effective.", nepali: "के यो जेनेरिक ब्रान्डमा उपलब्ध छ? - हो, जेनेरिक संस्करण सस्तो र समान रूपमा प्रभावकारी छ।" },
+{ category: "pharmacy", question: "Can I get a refill on this prescription?", answer: "You have one refill left. Do you want me to fill it today?", nepali: "के म यो प्रिस्क्रिप्सनको रिफिल पाउन सक्छु? - तपाईंसँग एउटा रिफिल बाँकी छ। के तपाईं आज यो भर्न चाहनुहुन्छ?" },
+{ category: "doctor", question: "Should I avoid alcohol with this medication?", answer: "Absolutely. Alcohol can cause severe reactions with this antibiotic.", nepali: "के मैले यो औषधिसँग रक्सी नखाने हो? - पक्कै पनि। रक्सीले यो एन्टिबायोटिकसँग गम्भीर प्रतिक्रिया निम्त्याउन सक्छ।" },
+{ category: "doctor", question: "Why do I feel tired all the time?", answer: "It could be anemia or thyroid issue. Let's run some blood tests.", nepali: "म किन सधैं थकित महसुस गर्छु? - यो एनिमिया वा थाइराइडको समस्या हुन सक्छ। केही रगत परीक्षण गरौं।" },
+{ category: "doctor", question: "Can you write a note for my employer?", answer: "Yes, I will give you a medical certificate for 3 days of rest.", nepali: "के तपाईं मेरो रोजगारदाताको लागि नोट लेखिदिन सक्नुहुन्छ? - हो, म तपाईंलाई ३ दिनको आरामको लागि चिकित्सा प्रमाणपत्र दिन्छु।" },
+{ category: "pharmacy", question: "What's the expiration date of this medicine?", answer: "It expires in June next year. See this date printed on the bottle.", nepali: "यस औषधिको म्याद सकिने मिति के हो? - यो अर्को वर्ष जुनमा म्याद सकिन्छ। बोतलमा छापिएको यो मिति हेर्नुहोस्।" },
+{ category: "doctor", question: "Will I need a follow-up appointment?", answer: "Yes, please come back in two weeks so I can monitor your progress.", nepali: "के मलाई पुन: जाँच अपोइन्टमेन्ट चाहिन्छ? - हो, कृपया दुई हप्तामा फर्कनुहोस् ताकि म तपाईंको प्रगति अनुगमन गर्न सकूँ।" },
+    // FAMILY & RELATIONSHIPS (7 questions)
+    { category: "family", question: "How many people are in your family?", answer: "There are five people: my parents, two siblings, and me.", nepali: "तपाईंको परिवारमा कति जना छन्? - पाँच जना छन्: आमाबुबा, दुई दाजुभाइ/दिदीबहिनी, र म।" },
+    { category: "family", question: "Do you live with your family?", answer: "Yes, I live with my parents and younger brother.", nepali: "के तपाईं आफ्नो परिवारसँग बस्नुहुन्छ? - हो, म आमाबुबा र सानो भाइसँग बस्छु।" },
+    { category: "family", question: "What does your father do?", answer: "My father is a teacher. He teaches math.", nepali: "तपाईंको बुबा के गर्नुहुन्छ? - मेरो बुबा शिक्षक हुनुहुन्छ। उहाँ गणित पढाउनुहुन्छ।" },
+    { category: "family", question: "Do you have children?", answer: "Yes, I have one son and one daughter.", nepali: "तपाईंको बच्चा छ? - हो, मेरो एउटा छोरा र एउटी छोरी छन्।" },
+    { category: "family", question: "How often do you meet your relatives?", answer: "We meet during festivals and special occasions.", nepali: "तपाईं आफन्तलाई कति पटक भेट्नुहुन्छ? - हामी चाडपर्व र विशेष अवसरमा भेट्छौं।" },
+    { category: "family", question: "Are you close to your siblings?", answer: "Yes, we share everything and support each other.", nepali: "के तपाईं आफ्ना दाजुभाइ/दिदीबहिनीसँग नजिक हुनुहुन्छ? - हो, हामी सबै कुरा साझा गर्छौं र एकअर्कालाई सहयोग गर्छौं।" },
+    { category: "family", question: "What does your mother like to cook?", answer: "My mother loves to cook dal bhat and pickles.", nepali: "तपाईंकी आमालाई के पकाउन मन पर्छ? - मेरी आमालाई दाल भात र अचार पकाउन मन पर्छ।" },
+    { category: "family", question: "Do you have any siblings?", answer: "Yes, I have an older brother and a younger sister.", nepali: "तपाईंको दाजुभाइ दिदीबहिनी छन्? - हो, मेरो एउटा जेठो दाजु र एउटी कान्छी बहिनी छन्।" },
+{ category: "family", question: "Are you the eldest child?", answer: "No, I am the youngest. My sister is 5 years older than me.", nepali: "के तपाईं जेठो सन्तान हुनुहुन्छ? - होइन, म कान्छो हुँ। मेरी बहिनी मभन्दा ५ वर्ष ठूली हुनुहुन्छ।" },
+{ category: "family", question: "What do your parents do?", answer: "My father is a farmer and my mother is a homemaker.", nepali: "तपाईंको आमाबुबा के गर्नुहुन्छ? - मेरो बुबा किसान हुनुहुन्छ र मेरी आमा गृहिणी हुनुहुन्छ।" },
+{ category: "family", question: "Do you live in a joint family?", answer: "Yes, we live with my grandparents and uncles.", nepali: "के तपाईं संयुक्त परिवारमा बस्नुहुन्छ? - हो, हामी हजुरबुबा हजुरआमा र काकाहरूसँग बस्छौं।" },
+{ category: "family", question: "Who are you closest to in your family?", answer: "I am closest to my mother. I tell her everything.", nepali: "तपाईं आफ्नो परिवारमा कोसँग सबैभन्दा नजिक हुनुहुन्छ? - म मेरी आमासँग सबैभन्दा नजिक छु। म उहाँलाई सबै कुरा भन्छु।" },
+{ category: "family", question: "Do you have any children?", answer: "Yes, I have twin daughters. They are 8 years old.", nepali: "तपाईंको बच्चा छन्? - हो, मेरो जुम्ल्याहा छोरीहरू छन्। उनीहरू ८ वर्षकी हुन्।" },
+{ category: "family", question: "How often do you visit your parents?", answer: "I visit them every weekend. They live nearby.", nepali: "तपाईं आफ्ना आमाबुबालाई कति पटक भेट्न जानुहुन्छ? - म हरेक सप्ताहन्तमा उहाँहरूलाई भेट्न जान्छु। उहाँहरू नजिकै बस्नुहुन्छ।" },
+{ category: "family", question: "What festivals does your family celebrate?", answer: "We celebrate Dashain, Tihar, and Holi with great joy.", nepali: "तपाईंको परिवार कुन चाडपर्व मनाउँछ? - हामी दशैं, तिहार र होली ठूलो आनन्दले मनाउँछौं।" },
+{ category: "family", question: "Do you argue with your siblings?", answer: "Sometimes, but we always make up quickly. That's normal.", nepali: "के तपाईं आफ्ना दाजुभाइ दिदीबहिनीसँग झगडा गर्नुहुन्छ? - कहिलेकाहीँ, तर हामी सधैं चाँडै मिलाप गर्छौं। त्यो सामान्य हो।" },
+{ category: "family", question: "Who cooks in your family?", answer: "My mother cooks, but we all help in the kitchen.", nepali: "तपाईंको परिवारमा कसले पकाउँछ? - मेरी आमाले पकाउनुहुन्छ, तर हामी सबै भान्सामा मद्दत गर्छौं।" },
+{ category: "family", question: "Does your family have any pets?", answer: "Yes, we have a dog named Rocky. He is very playful.", nepali: "के तपाईंको परिवारमा कुनै घरपालुवा जनावर छ? - हो, हामीसँग रकी नामको एउटा कुकुर छ। ऊ धेरै खेलाडी छ।" },
+{ category: "family", question: "What is a family tradition you have?", answer: "We have dinner together every Sunday and share stories.", nepali: "तपाईंको एउटा पारिवारिक परम्परा के हो? - हामी हरेक आइतवार सँगै रातको खाना खान्छौं र कथा सुनाउँछौं।" },
+{ category: "family", question: "Are you planning to get married soon?", answer: "Maybe next year, after I finish my studies.", nepali: "के तपाईं चाँडै विवाह गर्ने योजना बनाउँदै हुनुहुन्छ? - सायद अर्को वर्ष, मेरो पढाइ सकिएपछि।" },
+{ category: "family", question: "How do you resolve family conflicts?", answer: "We sit together, talk calmly, and try to understand each other.", nepali: "तपाईं कसरी पारिवारिक झगडा समाधान गर्नुहुन्छ? - हामी सँगै बस्छौं, शान्तिपूर्वक कुरा गर्छौं, र एकअर्कालाई बुझ्ने प्रयास गर्छौं।" },
+{ category: "family", question: "What values did your parents teach you?", answer: "They taught me honesty, hard work, and respect for elders.", nepali: "तपाईंका आमाबुबाले तपाईंलाई के मूल्यहरू सिकाउनुभयो? - उहाँहरूले मलाई इमानदारी, कडा परिश्रम, र ठूलाबडाको सम्मान गर्न सिकाउनुभयो।" },
+    // WORK & OFFICE (8 questions)
+    { category: "work", question: "What is your job?", answer: "I work as a software developer.", nepali: "तपाईंको के काम हो? - म सफ्टवेयर डेभलपरको रूपमा काम गर्छु।" },
+    { category: "work", question: "What time does your office start?", answer: "My office starts at 9 AM and ends at 5 PM.", nepali: "तपाईंको कार्यालय कति बजे सुरु हुन्छ? - बिहान ९ बजे सुरु हुन्छ र साँझ ५ बजे सकिन्छ।" },
+    { category: "work", question: "Do you like your job?", answer: "Yes, I enjoy my work. It's challenging but rewarding.", nepali: "के तपाईंलाई आफ्नो काम मन पर्छ? - हो, मलाई काम मन पर्छ। यो चुनौतीपूर्ण तर फलदायी छ।" },
+    { category: "work", question: "How do you go to office?", answer: "I take a company bus every day.", nepali: "तपाईं कार्यालय कसरी जानुहुन्छ? - म दैनिक कम्पनीको बस चढ्छु।" },
+    { category: "work", question: "Can I take a leave tomorrow?", answer: "Please submit a leave request. I will approve it.", nepali: "के म भोलि बिदा लिन सक्छु? - कृपया बिदा अनुरोध पेश गर्नुहोस्। म स्वीकृत गर्छु।" },
+    { category: "work", question: "What is your salary?", answer: "I would prefer not to discuss salary. It's confidential.", nepali: "तपाईंको तलब कति हो? - म तलबको बारेमा छलफल गर्न चाहन्न। यो गोप्य छ।" },
+    { category: "work", question: "Do you work on weekends?", answer: "Sometimes, but usually I am free on weekends.", nepali: "के तपाईं सप्ताहन्तमा काम गर्नुहुन्छ? - कहिलेकाहीँ, तर सामान्यतया म सप्ताहन्तमा खाली हुन्छु।" },
+    { category: "work", question: "May I speak to the manager?", answer: "The manager is in a meeting. Can I take a message?", nepali: "के म व्यवस्थापकसँग कुरा गर्न सक्छु? - व्यवस्थापक बैठकमा हुनुहुन्छ। के म सन्देश लिन सक्छु?" },
+{ category: "work", question: "What are your main responsibilities at work?", answer: "I manage customer inquiries and handle complaints.", nepali: "काममा तपाईंको मुख्य जिम्मेवारी के के हुन्? - म ग्राहकको सोधपुछ व्यवस्थापन गर्छु र उजुरीहरू ह्यान्डल गर्छु।" },
+{ category: "work", question: "Do you work from home or office?", answer: "I have a hybrid schedule - three days in office, two days at home.", nepali: "के तपाईं घरबाट काम गर्नुहुन्छ वा कार्यालयबाट? - मसँग हाइब्रिड तालिका छ - तीन दिन कार्यालयमा, दुई दिन घरमा।" },
+{ category: "work", question: "What's the best part of your job?", answer: "I love the flexibility and my supportive team.", nepali: "तपाईंको कामको सबैभन्दा राम्रो भाग के हो? - मलाई लचिलोपन र मेरो सहयोगी टोली मन पर्छ।" },
+{ category: "work", question: "Do you have to work overtime?", answer: "Sometimes during project deadlines, but we get compensated.", nepali: "के तपाईंले ओभरटाइम काम गर्नुपर्छ? - परियोजनाको अन्तिम म्यादको बेला कहिलेकाहीँ, तर हामीले क्षतिपूर्ति पाउँछौं।" },
+{ category: "work", question: "How do you handle stress at work?", answer: "I take short breaks and practice deep breathing.", nepali: "तपाईं काममा तनाव कसरी ह्यान्डल गर्नुहुन्छ? - म छोटो ब्रेक लिन्छु र गहिरो सास फेर्ने अभ्यास गर्छु।" },
+{ category: "work", question: "Are you looking for a new job?", answer: "Not right now. I'm happy with my current position.", nepali: "के तपाईं नयाँ जॉब खोज्दै हुनुहुन्छ? - अहिले होइन। म आफ्नो हालको पदसँग खुसी छु।" },
+{ category: "work", question: "What skills are important for your role?", answer: "Communication, problem-solving, and time management are key.", nepali: "तपाईंको भूमिकाको लागि के कौशलहरू महत्त्वपूर्ण छन्? - सञ्चार, समस्या समाधान, र समय व्यवस्थापन मुख्य हुन्।" },
+{ category: "work", question: "Do you get along with your coworkers?", answer: "Yes, we have a friendly and respectful environment.", nepali: "के तपाईं आफ्ना सहकर्मीहरूसँग मिल्नुहुन्छ? - हो, हामीसँग मिलनसार र सम्मानजनक वातावरण छ।" },
+{ category: "work", question: "What time is your lunch break?", answer: "My lunch break is from 12:30 to 1:30 PM.", nepali: "तपाईंको खानाको ब्रेक कति बजे हो? - मेरो खानाको ब्रेक दिउँसो १२:३० देखि १:३० बजेसम्म हो।" },
+{ category: "work", question: "Do you have a company email?", answer: "Yes, everyone gets a company email address on the first day.", nepali: "के तपाईंसँग कम्पनीको इमेल छ? - हो, सबैले पहिलो दिन कम्पनीको इमेल ठेगाना पाउँछन्।" },
+{ category: "work", question: "How do you dress for work?", answer: "Our dress code is business casual. No jeans or sneakers.", nepali: "तपाईं कामको लागि कसरी लुगा लगाउनुहुन्छ? - हाम्रो ड्रेस कोड व्यापारिक क्याजुअल हो। जीन्स वा स्नीकर्स छैन।" },
+{ category: "work", question: "What would you change about your job?", answer: "I wish we had more training opportunities for growth.", nepali: "तपाईं आफ्नो कामको बारेमा के परिवर्तन गर्न चाहनुहुन्छ? - म चाहन्छु हामीसँग वृद्धिको लागि थप तालिम अवसरहरू हुन्थे।" },
+{ category: "work", question: "Do you attend business meetings?", answer: "Yes, I attend weekly team meetings and monthly all-hands.", nepali: "के तपाईं व्यापारिक बैठकहरूमा सहभागी हुनुहुन्छ? - हो, म साप्ताहिक टोली बैठक र मासिक सबै-हात बैठकमा सहभागी हुन्छु।" },
+{ category: "work", question: "How long have you been with this company?", answer: "I have been working here for almost 3 years now.", nepali: "तपाईं यो कम्पनीमा कति समयदेखि हुनुहुन्छ? - म यहाँ लगभग ३ वर्षदेखि काम गर्दै छु।" },
+{ category: "work", question: "Do you get annual bonus?", answer: "Yes, based on performance. It's a great motivation.", nepali: "के तपाईंले वार्षिक बोनस पाउनुहुन्छ? - हो, कार्यसम्पादनको आधारमा। यो ठूलो प्रेरणा हो।" },
+    // WEATHER & NATURE (8 questions)
+    { category: "weather", question: "What is the weather like today?", answer: "It is sunny and warm today. A perfect day for a walk.", nepali: "आज मौसम कस्तो छ? - आज घाम लागेको छ र न्यानो छ। हिँड्नको लागि उत्तम दिन।" },
+    { category: "weather", question: "Is it raining outside?", answer: "Yes, it's raining heavily. Take an umbrella.", nepali: "बाहिर पानी परिरहेको छ? - हो, धेरै पानी परिरहेको छ। छाता लिनुहोस्।" },
+    { category: "weather", question: "What is the temperature?", answer: "It is around 25 degrees Celsius.", nepali: "तापक्रम कति छ? - करिब २५ डिग्री सेल्सियस छ।" },
+    { category: "weather", question: "Does it snow here in winter?", answer: "Sometimes it snows in the mountains, not in the city.", nepali: "यहाँ जाडोमा हिउँ पर्छ? - कहिलेकाहीँ पहाडमा पर्छ, सहरमा पर्दैन।" },
+    { category: "weather", question: "What is your favorite season?", answer: "I love spring because flowers bloom and weather is pleasant.", nepali: "तपाईंको मनपर्ने मौसम कुन हो? - मलाई वसन्त मन पर्छ किनभने फूल फुल्छन् र मौसम सुहाउँदो हुन्छ।" },
+    { category: "weather", question: "Is it going to rain tomorrow?", answer: "The forecast says there might be light rain tomorrow.", nepali: "भोलि पानी पर्छ? - पूर्वानुमानले भोलि हल्का पानी पर्न सक्छ भन्छ।" },
+    { category: "weather", question: "Do you like hot weather or cold weather?", answer: "I prefer cold weather because I can wear warm clothes.", nepali: "तपाईंलाई गर्मी मन पर्छ की जाडो? - मलाई जाडो मन पर्छ किनभने न्यानो कपडा लगाउन सक्छु।" },
+    { category: "weather", question: "Isn't it too windy today?", answer: "Yes, it's very windy. Be careful while driving.", nepali: "आज धेरै हावा छैन? - हो, धेरै हावा छ। गाडी चलाउँदा सावधान हुनुहोस्।" },
+{ category: "weather", question: "What's the weather forecast for tomorrow?", answer: "They say it will be cloudy with a chance of rain in the evening.", nepali: "भोलिको मौसम पूर्वानुमान के छ? - उनीहरू भन्छन् बादल लाग्ने र साँझमा पानी पर्ने सम्भावना छ।" },
+{ category: "weather", question: "Does it get very hot here in summer?", answer: "Yes, sometimes it reaches 40 degrees Celsius in July.", nepali: "के यहाँ गर्मीमा धेरै गर्मी हुन्छ? - हो, कहिलेकाहीँ जुलाईमा यो ४० डिग्री सेल्सियस पुग्छ।" },
+{ category: "weather", question: "Do you like rainy days?", answer: "I love them! The smell of wet earth is amazing.", nepali: "के तपाईंलाई वर्षाका दिनहरू मन पर्छन्? - मलाई मन पर्छ! भिजेको माटोको गन्ध अद्भुत हुन्छ।" },
+{ category: "weather", question: "What's the best season to visit your city?", answer: "Autumn, from September to November. The weather is perfect.", nepali: "तपाईंको शहर भ्रमण गर्नको लागि उत्तम मौसम कुन हो? - शरद ऋतु, सेप्टेम्बरदेखि नोभेम्बरसम्म। मौसम उत्तम हुन्छ।" },
+{ category: "weather", question: "Have you ever seen a tornado?", answer: "No, thankfully. Tornadoes are very rare in our region.", nepali: "के तपाईंले कहिल्यै आँधी देख्नुभएको छ? - होइन, राहतको कुरा। हाम्रो क्षेत्रमा आँधी धेरै दुर्लभ छन्।" },
+{ category: "weather", question: "What do you wear in winter?", answer: "I wear a heavy jacket, scarf, gloves, and woolen socks.", nepali: "तपाईं जाडोमा के लगाउनुहुन्छ? - म भारी ज्याकेट, स्कार्फ, पन्जा, र उनी मोजा लगाउँछु।" },
+{ category: "weather", question: "Do you like foggy mornings?", answer: "Yes, it feels mysterious and peaceful, especially in the hills.", nepali: "के तपाईंलाई कुहिरो लागेको बिहान मन पर्छ? - हो, यो रहस्यमय र शान्त लाग्छ, विशेष गरी पहाडहरूमा।" },
+{ category: "weather", question: "How does weather affect your mood?", answer: "Sunny days make me energetic, rainy days make me cozy.", nepali: "मौसमले तपाईंको मुडलाई कसरी असर गर्छ? - घाम लागेका दिनले मलाई ऊर्जावान बनाउँछ, वर्षाका दिनले मलाई आरामदायी बनाउँछ।" },
+{ category: "weather", question: "Is there air pollution in your city?", answer: "Yes, especially during winter. We use masks when going out.", nepali: "तपाईंको शहरमा वायु प्रदूषण छ? - हो, विशेष गरी जाडोमा। हामी बाहिर जाँदा मास्क प्रयोग गर्छौं।" },
+{ category: "weather", question: "What's your favorite cloud type?", answer: "I like cumulus clouds because they look like cotton balls.", nepali: "तपाईंको मनपर्ने बादलको प्रकार कुन हो? - मलाई क्युमुलस बादल मन पर्छ किनभने ती रूईका गोलाजस्तो देखिन्छन्।" },
+{ category: "weather", question: "Do you like thunderstorms?", answer: "I like watching lightning from a safe distance, but not the loud thunder.", nepali: "के तपाईंलाई आँधीबेहरी मन पर्छ? - मलाई सुरक्षित दूरीबाट बिजुली हेर्न मन पर्छ, तर ठूलो गडगडाट मन पर्दैन।" },
+{ category: "weather", question: "What is humidity like in your area?", answer: "It's very humid during monsoon, but dry in winter.", nepali: "तपाईंको क्षेत्रमा आर्द्रता कस्तो छ? - मनसुनको बेला धेरै आर्द्र हुन्छ, तर जाडोमा सुक्खा हुन्छ।" },
+{ category: "weather", question: "Do you check weather apps daily?", answer: "Yes, I check before planning any outdoor activities.", nepali: "के तपाईं दैनिक मौसम एप्स जाँच गर्नुहुन्छ? - हो, म कुनै बाहिरी गतिविधिको योजना बनाउनु अघि जाँच गर्छु।" },
+{ category: "weather", question: "What natural disaster is common here?", answer: "Floods and landslides during heavy rainfall are common here.", nepali: "यहाँ कुन प्राकृतिक प्रकोप सामान्य छ? - भारी वर्षाको बेला बाढी र पहिरो यहाँ सामान्य छन्।" },
+{ category: "weather", question: "Do you like watching sunsets?", answer: "Absolutely! Sunsets are magical, especially near the river.", nepali: "के तपाईंलाई सूर्यास्त हेर्न मन पर्छ? - पक्कै पनि! सूर्यास्त जादुई हुन्छन्, विशेष गरी नदी नजिक।" },
+
+  // ========== MIXED CATEGORY - NORMAL DAY TO DAY TALK ==========
+// Feel free to add any of these to your "Mixed All" section
+{ category: "mixed", question: "How was your day today?", answer: "It was good! Nothing special, just a normal day.", nepali: "आज तपाईंको दिन कस्तो थियो? - राम्रो थियो! खासै केही विशेष थिएन, एउटा सामान्य दिन।" },
+{ category: "mixed", question: "What makes you happy?", answer: "Spending time with family and eating good food makes me happy.", nepali: "तपाईंलाई केले खुसी बनाउँछ? - परिवारसँग समय बिताउनु र राम्रो खाना खानुले मलाई खुसी बनाउँछ।" },
+{ category: "mixed", question: "What is something you regret?", answer: "I regret not learning to play an instrument when I was younger.", nepali: "के कुराको पछुतो छ? - म सानोमा कुनै बाजा बजाउन नसिकेकोमा पछुतो छ।" },
+{ category: "mixed", question: "What are you afraid of?", answer: "I'm afraid of heights and speaking in front of large crowds.", nepali: "तपाईंलाई केको डर लाग्छ? - मलाई उचाइ र ठूलो भीड अगाडि बोल्न डर लाग्छ।" },
+{ category: "mixed", question: "What is the best advice you ever received?", answer: "My father told me: 'Always be honest, even when it's hard.'", nepali: "तपाईंले पाएको सबैभन्दा राम्रो सल्लाह के हो? - मेरो बुबाले मलाई भन्नुभयो: 'सधैं इमानदार रहनुहोस्, गाह्रो भए पनि।'" },
+{ category: "mixed", question: "What do you do when you're bored?", answer: "I watch YouTube videos, scroll through social media, or call a friend.", nepali: "तपाईं बोर हुँदा के गर्नुहुन्छ? - म YouTube भिडियो हेर्छु, सोशल मीडिया चलाउँछु, वा साथीलाई फोन गर्छु।" },
+{ category: "mixed", question: "What is something you're proud of?", answer: "I'm proud of learning English by myself. It wasn't easy.", nepali: "तपाईंलाई के कुराको गर्व छ? - म आफैले अंग्रेजी सिकेकोमा गर्व गर्छु। यो सजिलो थिएन।" },
+{ category: "mixed", question: "Do you believe in luck or hard work?", answer: "Hard work creates luck. The more you work, the luckier you get.", nepali: "के तपाईं भाग्यमा विश्वास गर्नुहुन्छ वा कडा परिश्रममा? - कडा परिश्रमले भाग्य सिर्जना गर्छ। जति धेरै काम गर्नुहुन्छ, त्यति नै भाग्यशाली हुनुहुन्छ।" },
+{ category: "mixed", question: "What is your biggest dream?", answer: "My biggest dream is to travel the world and help poor children get education.", nepali: "तपाईंको सबैभन्दा ठूलो सपना के हो? - मेरो सबैभन्दा ठूलो सपना संसार घुम्नु र गरीब बालबालिकालाई शिक्षा दिन मद्दत गर्नु हो।" },
+{ category: "mixed", question: "What would you do if you won the lottery?", answer: "I would buy a house for my parents, donate some to charity, and save the rest.", nepali: "यदि तपाईंले लोटरी जित्नुभयो भने के गर्नुहुन्छ? - म आमाबुबाको लागि घर किन्छु, केही दानमा दिन्छु, र बाँकी बचत गर्छु।" },
+{ category: "mixed", question: "What is something you can't live without?", answer: "I can't live without my phone and internet connection.", nepali: "के कुरा बिना तपाईं बाँच्न सक्नुहुन्न? - म मेरो फोन र इन्टरनेट जडान बिना बाँच्न सक्दिन।" },
+{ category: "mixed", question: "Do you prefer mornings or nights?", answer: "I'm a night person. I feel more creative and productive at night.", nepali: "तपाईंलाई बिहान मन पर्छ कि रात? - म रातको मान्छे हुँ। म राती बढी सिर्जनात्मक र उत्पादक महसुस गर्छु।" },
+{ category: "mixed", question: "What is your favorite memory from childhood?", answer: "Playing in the rain with my cousins during summer vacation.", nepali: "बाल्यकालको तपाईंको मनपर्ने सम्झना के हो? - गर्मीको बिदामा मेरा भाइबहिनीहरूसँग पानीमा खेल्नु।" },
+{ category: "mixed", question: "If you could have one superpower, what would it be?", answer: "Teleportation! I could visit my family anytime and travel instantly.", nepali: "यदि तपाईंसँग एउटा सुपरपावर हुन सक्थ्यो भने, यो के हुने थियो? - टेलिपोर्टेसन! म कुनै पनि समय आफ्नो परिवार भेट्न र तुरुन्तै यात्रा गर्न सक्थें।" },
+{ category: "mixed", question: "What's the first thing you do in the morning?", answer: "I drink a glass of warm water and check my phone notifications.", nepali: "तपाईं बिहान सबैभन्दा पहिले के गर्नुहुन्छ? - म एक गिलास न्यानो पानी पिउँछु र मेरो फोनको सूचनाहरू हेर्छु।" },
+{ category: "mixed", question: "How often do you exercise?", answer: "I try to exercise at least 3 times a week, mostly walking or jogging.", nepali: "तपाईं कति पटक व्यायाम गर्नुहुन्छ? - म हप्तामा कम्तीमा ३ पटक व्यायाम गर्ने प्रयास गर्छु, प्रायः हिड्ने वा दौडने।" },
+{ category: "mixed", question: "What kind of music do you like?", answer: "I like pop, Nepali folk, and some classical music.", nepali: "तपाईंलाई कस्तो संगीत मन पर्छ? - मलाई पप, नेपाली लोकगीत, र केही शास्त्रीय संगीत मन पर्छ।" },
+{ category: "mixed", question: "Do you have a pet?", answer: "Yes, I have a cat named Lily. She is very naughty.", nepali: "के तपाईंसँग घरपालुवा जनावर छ? - हो, मसँग लिली नामको बिरालो छ। ऊ धेरै नटखट छ।" },
+{ category: "mixed", question: "What's something you want to learn?", answer: "I want to learn cooking and driving this year.", nepali: "तपाईं के सिक्न चाहनुहुन्छ? - म यो वर्ष पकाउन र गाडी चलाउन सिक्न चाहन्छु।" },
+{ category: "mixed", question: "Do you like shopping online or in stores?", answer: "Online shopping is easier, but I prefer stores for clothes so I can try them on.", nepali: "के तपाईंलाई अनलाइन किनमेल मन पर्छ कि पसलमा? - अनलाइन किनमेल सजिलो छ, तर कपडाको लागि म पसल मन पराउँछु ताकि लगाएर हेर्न सकूँ।" },
+{ category: "mixed", question: "What is your favorite season and why?", answer: "Autumn, because the weather is perfect - not too hot, not too cold.", nepali: "तपाईंको मनपर्ने मौसम कुन हो र किन? - शरद ऋतु, किनभने मौसम उत्तम हुन्छ - धेरै गर्मी पनि होइन, धेरै चिसो पनि होइन।" },
+{ category: "mixed", question: "Do you prefer tea or coffee?", answer: "I prefer tea, especially milk tea with ginger.", nepali: "तपाईंलाई चिया मन पर्छ कि कफी? - मलाई चिया मन पर्छ, विशेष गरी अदुवा दूध चिया।" },
+{ category: "mixed", question: "What's something that annoys you?", answer: "People who are always late without any reason really annoy me.", nepali: "के कुराले तपाईंलाई रिस उठाउँछ? - बिना कारण सधैं ढिलो गर्ने मानिसहरूले मलाई साँच्चै रिस उठाउँछ।" },
+{ category: "mixed", question: "If you could travel anywhere, where would you go?", answer: "I would go to Switzerland to see the mountains and peaceful villages.", nepali: "यदि तपाईं कहीं पनि यात्रा गर्न सक्नुहुन्थ्यो भने, कहाँ जानुहुन्थ्यो? - म पहाड र शान्त गाउँहरू हेर्न स्विट्जरल्याण्ड जान्थें।" },
+{ category: "mixed", question: "What's the most expensive thing you've bought?", answer: "My laptop. I saved money for a year to buy it.", nepali: "तपाईंले किन्नुभएको सबैभन्दा महँगो चीज के हो? - मेरो ल्यापटप। यो किन्न मैले एक वर्ष पैसा बचत गरें।" },
+{ category: "mixed", question: "Do you like trying new foods?", answer: "Yes, I love experimenting with different cuisines from around the world.", nepali: "के तपाईंलाई नयाँ खाना प्रयास गर्न मन पर्छ? - हो, मलाई संसारभरका विभिन्न खाना प्रयोग गर्न मन पर्छ।" },
+{ category: "mixed", question: "What's your favorite movie?", answer: "I love '3 Idiots' - it's funny and also teaches a good lesson.", nepali: "तपाईंको मनपर्ने चलचित्र के हो? - मलाई '३ इडियट्स' मन पर्छ - यो हास्यपूर्ण छ र राम्रो पाठ पनि सिकाउँछ।" },
+{ category: "mixed", question: "Do you believe in God?", answer: "Yes, I believe in a higher power. It gives me peace and hope.", nepali: "के तपाईं भगवानमा विश्वास गर्नुहुन्छ? - हो, म उच्च शक्तिमा विश्वास गर्छु। यसले मलाई शान्ति र आशा दिन्छ।" },
+{ category: "mixed", question: "What is something you want to change about yourself?", answer: "I want to be more patient and not get angry quickly.", nepali: "तपाईं आफ्नो बारेमा के परिवर्तन गर्न चाहनुहुन्छ? - म धेरै धैर्यवान बन्न र चाँडै रिस नउठ्न चाहन्छु।" },
+{ category: "mixed", question: "Do you like watching the news?", answer: "Sometimes, but it's often negative. I prefer reading news online.", nepali: "के तपाईंलाई समाचार हेर्न मन पर्छ? - कहिलेकाहीँ, तर यो प्रायः नकारात्मक हुन्छ। म अनलाइन समाचार पढ्न मन पराउँछु।" },
+{ category: "mixed", question: "What's your idea of a perfect weekend?", answer: "Sleeping in, having a good breakfast, watching a movie, and meeting friends.", nepali: "तपाईंको सही सप्ताहन्तको विचार के हो? - ढिलो उठ्नु, राम्रो खाजा खानु, चलचित्र हेर्नु, र साथीहरू भेट्नु।" },
+{ category: "mixed", question: "Do you prefer city life or village life?", answer: "Village life is peaceful, but city life has more opportunities. I like both for different reasons.", nepali: "तपाईंलाई सहर जीवन मन पर्छ कि गाउँ जीवन? - गाउँ जीवन शान्त छ, तर सहर जीवनमा धेरै अवसरहरू छन्। मलाई दुवै मन पर्छन् फरक कारणले।" },
+{ category: "mixed", question: "What's the last thing you Googled?", answer: "I Googled 'how to make Nepali momo at home' because I was hungry!", nepali: "तपाईंले अन्तिम पटक के गुगल गर्नुभयो? - मैले 'घरमा नेपाली मोमो कसरी बनाउने' भनेर गुगल गरें किनभने मलाई भोक लागेको थियो!" },
+{ category: "mixed", question: "Do you like your name?", answer: "Yes, my name has a beautiful meaning. It was given by my grandfather.", nepali: "के तपाईंलाई आफ्नो नाम मन पर्छ? - हो, मेरो नामको सुन्दर अर्थ छ। यो मेरो हजुरबुबाले दिनुभएको थियो।" },
+{ category: "mixed", question: "What's something you're excited about?", answer: "I'm excited about my cousin's wedding next month. It will be fun!", nepali: "तपाईं के कुरामा उत्साहित हुनुहुन्छ? - म अर्को महिना मेरो काकाको छोराको विवाहको लागि उत्साहित छु। यो मज्जा आउनेछ!" },
+{ category: "mixed", question: "Do you have a role model?", answer: "My mother is my role model. She is strong and kind.", nepali: "के तपाईंसँग आदर्श व्यक्ति छ? - मेरी आमा मेरो आदर्श हुनुहुन्छ। उहाँ बलियो र दयालु हुनुहुन्छ।" },
+{ category: "mixed", question: "What's the biggest risk you've taken?", answer: "Moving to a new city alone for a job without knowing anyone there.", nepali: "तपाईंले लिनुभएको सबैभन्दा ठूलो जोखिम के हो? - त्यहाँ कोही नचिनी जागिरको लागि एक्लै नयाँ सहरमा सर्नु।" },
+{ category: "mixed", question: "Do you celebrate your birthday?", answer: "Yes, with a small cake and my close family members.", nepali: "के तपाईं आफ्नो जन्मदिन मनाउनुहुन्छ? - हो, एउटा सानो केक र मेरो नजिकको परिवारसँग।" },
+{ category: "mixed", question: "What's your favorite number and why?", answer: "7, because it's lucky and also my birth date.", nepali: "तपाईंको मनपर्ने नम्बर के हो र किन? - ७, किनभने यो भाग्यशाली छ र मेरो जन्म मिति पनि हो।" },
+{ category: "mixed", question: "What's something you're bad at?", answer: "I'm bad at remembering names. I meet someone and forget it immediately!", nepali: "तपाईं के कुरामा कमजोर हुनुहुन्छ? - म नाम सम्झनमा कमजोर छु। म कसैलाई भेट्छु र तुरुन्तै बिर्सन्छु!" },
+{ category: "mixed", question: "Do you like to plan things or be spontaneous?", answer: "I like to plan, but sometimes spontaneous trips are the most fun.", nepali: "के तपाईंलाई योजना बनाउन मन पर्छ वा आकस्मिक रूपमा? - मलाई योजना बनाउन मन पर्छ, तर कहिलेकाहीँ आकस्मिक यात्राहरू सबैभन्दा रमाइलो हुन्छन्।" },
+{ category: "mixed", question: "What's something you wish you knew earlier?", answer: "I wish I knew that failure is part of success. I used to be afraid to try new things.", nepali: "तपाईं के पहिले नै जान्न चाहनुहुन्थ्यो? - म चाहन्छु मैले असफलता सफलताको हिस्सा हो भनेर पहिले नै जान्न सकेको भए। म नयाँ चीजहरू प्रयास गर्न डराउँथें।" },
+{ category: "mixed", question: "Do you like reading books?", answer: "Yes, especially mystery and thriller novels. I can't put them down!", nepali: "के तपाईंलाई किताब पढ्न मन पर्छ? - हो, विशेष गरी रहस्य र रोमाञ्चक उपन्यासहरू। म तिनीहरूलाई तल राख्न सक्दिन!" },
+{ category: "mixed", question: "What's something you do every single day?", answer: "I check my phone immediately after waking up. It's a bad habit!", nepali: "त्यस्तो के कुरा हो जुन तपाईं हरेक दिन गर्नुहुन्छ? - म उठेपछि तुरुन्तै मेरो फोन हेर्छु। यो खराब बानी हो!" },
+{ category: "mixed", question: "What's your favorite app?", answer: "YouTube, because I learn so much from educational videos and also get entertained.", nepali: "तपाईंको मनपर्ने एप के हो? - युट्युब, किनभने म शैक्षिक भिडियोहरूबाट धेरै सिक्छु र मनोरञ्जन पनि पाउँछु।" },
+{ category: "mixed", question: "Do you have any bad habits?", answer: "I bite my nails when I'm nervous. I'm trying to stop.", nepali: "के तपाईंसँग कुनै खराब बानी छ? - म स्नायु हुँदा नङ काट्छु। म रोक्न प्रयास गरिरहेको छु।" },
+{ category: "mixed", question: "What's the most beautiful place you've seen?", answer: "The sunrise at Sarangkot, Pokhara. It was magical.", nepali: "तपाईंले देख्नुभएको सबैभन्दा सुन्दर ठाउँ कुन हो? - पोखराको साराङकोटको सूर्योदय। यो जादुई थियो।" },
+{ category: "mixed", question: "Do you like dancing?", answer: "I love dancing but I'm not very good at it. I just do it for fun at home!", nepali: "के तपाईंलाई नाच्न मन पर्छ? - म नाच्न मन पराउँछु तर म धेरै राम्रो छैन। म यो घरमा मजाकको लागि गर्छु!" },
+{ category: "mixed", question: "What's something you're looking forward to?", answer: "The next big holiday. I need a break from work!", nepali: "तपाईं के कुराको प्रतिक्षा गर्दै हुनुहुन्छ? - अर्को ठूलो बिदा। मलाई कामबाट ब्रेक चाहियो!" },
+{ category: "mixed", question: "What's the best gift you've received?", answer: "A handwritten letter from my best friend on my birthday. It meant a lot.", nepali: "तपाईंले पाउनुभएको सबैभन्दा राम्रो उपहार के हो? - मेरो जन्मदिनमा मेरो सबैभन्दा मिल्ने साथीको हातले लेखिएको पत्र। यसले धेरै अर्थ राख्यो।" },
+{ category: "mixed", question: "Do you like your job/school?", answer: "Sometimes it's stressful, but overall I like it because I learn new things.", nepali: "के तपाईंलाई आफ्नो जागिर/स्कूल मन पर्छ? - कहिलेकाहीँ यो तनावपूर्ण हुन्छ, तर समग्रमा मलाई मन पर्छ किनभने म नयाँ चीजहरू सिक्छु।" },
+{ category: "mixed", question: "What's something you want to buy?", answer: "I want to buy a new camera to capture memories when I travel.", nepali: "तपाईं के किन्न चाहनुहुन्छ? - म यात्रा गर्दा सम्झनाहरू कैद गर्न नयाँ क्यामरा किन्न चाहन्छु।" },
+{ category: "mixed", question: "Do you prefer summer or winter?", answer: "Winter, because I can wear warm sweaters and drink hot chocolate.", nepali: "तपाईंलाई गर्मी मन पर्छ कि जाडो? - जाडो, किनभने म न्यानो स्वेटर लगाउन सक्छु र तातो चकलेट पिउन सक्छु।" },
+{ category: "mixed", question: "What's something that made you smile today?", answer: "A little baby on the bus was making funny faces. It made everyone smile.", nepali: "के कुराले तपाईंलाई आज मुस्कुराइदियो? - बसमा एउटा सानो बच्चाले हाँसो उठाउने मुख बनाइरहेको थियो। यसले सबैलाई मुस्कुराइदियो।" },
+{ category: "mixed", question: "Do you believe in second chances?", answer: "Yes, everyone makes mistakes. If someone truly changes, they deserve a second chance.", nepali: "के तपाईं दोस्रो मौकामा विश्वास गर्नुहुन्छ? - हो, सबैले गल्ती गर्छन्। यदि कसैले साँच्चै परिवर्तन गर्छ भने, उनी दोस्रो मौकाको योग्य छन्।" },
+{ category: "mixed", question: "What's your favorite way to relax?", answer: "Listening to soft music and drinking a cup of tea while watching the rain.", nepali: "तपाईं आराम गर्ने मनपर्ने तरिका के हो? - पानी हेर्दै नरम संगीत सुन्नु र एक कप चिया पिउनु।" },
+{ category: "mixed", question: "Do you have a lot of friends?", answer: "I have a few close friends, and that's enough for me. Quality over quantity.", nepali: "के तपाईंसँग धेरै साथीहरू छन्? - मसँग केही नजिकका साथीहरू छन्, र त्यो मेरो लागि पर्याप्त छ। संख्याभन्दा गुणस्तर।" },
+{ category: "mixed", question: "What's something you're thankful for?", answer: "I'm thankful for my health and my family's support. Everything else is secondary.", nepali: "तपाईं के कुराको आभारी हुनुहुन्छ? - म मेरो स्वास्थ्य र मेरो परिवारको सहयोगको लागि आभारी छु। बाँकी सबै गौण छ।" },
+{ category: "mixed", question: "Do you like surprises?", answer: "Good surprises, yes! Bad surprises, definitely not.", nepali: "के तपाईंलाई आश्चर्य मन पर्छ? - राम्रो आश्चर्य, हो! खराब आश्चर्य, पक्कै होइन।" },
+{ category: "mixed", question: "What's your favorite smell?", answer: "The smell of fresh rain on dry soil. It's called petrichor. I love it!", nepali: "तपाईंको मनपर्ने गन्ध के हो? - सुख्खा माटोमा ताजा पानीको गन्ध। यसलाई पेट्रिकोर भनिन्छ। मलाई मन पर्छ!" },
+{ category: "mixed", question: "Do you like going to parties?", answer: "Only small gatherings with close friends. Big parties with strangers make me uncomfortable.", nepali: "के तपाईंलाई पार्टीमा जान मन पर्छ? - नजिकका साथीहरूसँग सानो भेलामा मात्र। अपरिचितहरूको ठूलो पार्टीले मलाई असहज बनाउँछ।" },
+{ category: "mixed", question: "What's something you've never done but want to?", answer: "I've never been on a cruise. I want to experience it someday.", nepali: "त्यस्तो के कुरा छ जुन तपाईंले कहिल्यै गर्नुभएको छैन तर चाहनुहुन्छ? - म कहिल्यै क्रूजमा गएको छैन। म कुनै दिन यो अनुभव गर्न चाहन्छु।" },
+{ category: "mixed", question: "Do you argue with people often?", answer: "No, I try to avoid arguments. I think peaceful discussion is better.", nepali: "के तपाईं प्रायः मानिसहरूसँग झगडा गर्नुहुन्छ? - होइन, म झगडाबाट बच्न प्रयास गर्छु। मलाई लाग्छ शान्तिपूर्ण छलफल राम्रो हुन्छ।" },
+{ category: "mixed", question: "What's your favorite thing about your culture?", answer: "Our festivals and togetherness. We celebrate everything as a community.", nepali: "तपाईंको संस्कृतिको बारेमा तपाईंलाई के मन पर्छ? - हाम्रो चाडपर्व र एकताभाव। हामी सबै कुरा समुदायको रूपमा मनाउँछौं।" },
+{ category: "mixed", question: "Do you like spending time alone?", answer: "Sometimes. It helps me recharge and think clearly.", nepali: "के तपाईंलाई एक्लै समय बिताउन मन पर्छ? - कहिलेकाहीँ। यसले मलाई रिचार्ज गर्न र स्पष्ट रूपमा सोच्न मद्दत गर्छ।" },
+{ category: "mixed", question: "What's the hardest thing you've ever done?", answer: "Leaving my hometown to study in a different city. I was homesick for months.", nepali: "तपाईंले गर्नुभएको सबैभन्दा गाह्रो कुरा के हो? - फरक सहरमा पढ्नको लागि मेरो गाउँ छोड्नु। म महिनौंसम्म घरको यादले व्याकुल थिएँ।" },
+{ category: "mixed", question: "Do you believe in karma?", answer: "Yes, I believe that good actions bring good results eventually.", nepali: "के तपाईं कर्ममा विश्वास गर्नुहुन्छ? - हो, म विश्वास गर्छु कि असल कामहरूले अन्ततः असल परिणाम ल्याउँछन्।" },
+{ category: "mixed", question: "What's your favorite word in English?", answer: "Serendipity. It means finding something good without looking for it.", nepali: "तपाईंको मनपर्ने अंग्रेजी शब्द के हो? - सेरेन्डिपिटी। यसको मतलब नखोजीकन राम्रो चीज भेट्टाउनु।" },
+{ category: "mixed", question: "Do you like taking photographs?", answer: "Yes, I love capturing moments. But I'm not a professional.", nepali: "के तपाईंलाई फोटो खिच्न मन पर्छ? - हो, मलाई पलहरू कैद गर्न मन पर्छ। तर म व्यावसायिक होइन।" },
+{ category: "mixed", question: "What's something you're saving money for?", answer: "I'm saving for a trip to Japan. It's my dream destination.", nepali: "तपाईं केको लागि पैसा बचत गर्दै हुनुहुन्छ? - म जापान यात्राको लागि बचत गर्दै छु। यो मेरो सपनाको गन्तव्य हो।" },
+{ category: "mixed", question: "Do you like your handwriting?", answer: "Not really. It's messy. I prefer typing on a computer.", nepali: "के तपाईंलाई आफ्नो हस्तलेखन मन पर्छ? - साँच्चै होइन। यो अव्यवस्थित छ। म कम्प्युटरमा टाइप गर्न मन पराउँछु।" },
+{ category: "mixed", question: "What's the longest you've stayed awake?", answer: "Almost 30 hours during a college project. I don't recommend it!", nepali: "तपाईं सबैभन्दा लामो समय कति समयसम्म ब्यूँझनुभयो? - कलेजको प्रोजेक्टको समयमा लगभग ३० घण्टा। म यो सिफारिस गर्दिन!" },
+{ category: "mixed", question: "Do you believe in aliens?", answer: "I think the universe is too big for us to be alone. Maybe there is life somewhere.", nepali: "के तपाईं एलियनहरूमा विश्वास गर्नुहुन्छ? - मलाई लाग्छ ब्रह्माण्ड हामी एक्लै हुनको लागि धेरै ठूलो छ। कतै न कतै जीवन होला।" },
+{ category: "mixed", question: "What's something you never leave home without?", answer: "My phone, wallet, and keys. The three essentials.", nepali: "त्यस्तो के कुरा हो जुन तपाईं घरबाट बिना कहिल्यै जानुहुन्न? - मेरो फोन, पर्स, र साँचो। तीन आवश्यक चीजहरू।" },
+{ category: "mixed", question: "Do you like cooking?", answer: "I can cook basic things like rice and eggs. Still learning to cook better.", nepali: "के तपाईंलाई पकाउन मन पर्छ? - म भात र अण्डा जस्ता साधारण चीजहरू पकाउन सक्छु। अझै राम्रो पकाउन सिक्दै छु।" },
+{ category: "mixed", question: "What's the best compliment you've received?", answer: "Someone told me I'm a good listener. That meant a lot to me.", nepali: "तपाईंले पाएको सबैभन्दा राम्रो प्रशंसा के हो? - कसैले मलाई भन्यो म राम्रो स्रोता हुँ। यसले मेरो लागि धेरै अर्थ राख्यो।" },
+{ category: "mixed", question: "Do you have a favorite quote?", answer: "The only way to do great work is to love what you do.' - Steve Jobs", nepali: "के तपाईंसँग मनपर्ने उद्धरण छ? - 'ठूलो काम गर्ने एक मात्र तरिका तपाईंले के गर्नुहुन्छ भन्ने माया गर्नु हो।' - स्टीभ जब्स" },
+{ category: "mixed", question: "What's something you're insecure about?", answer: "My English pronunciation. I worry that people won't understand me.", nepali: "तपाईं के कुरामा असुरक्षित महसुस गर्नुहुन्छ? - मेरो अंग्रेजी उच्चारण। म चिन्ता गर्छु कि मानिसहरूले मलाई बुझ्दैनन्।" },
+{ category: "mixed", question: "Do you like hiking?", answer: "Yes, I love hiking in the hills. The fresh air and views are amazing.", nepali: "के तपाईंलाई पहाड यात्रा मन पर्छ? - हो, मलाई पहाडहरूमा पदयात्रा गर्न मन पर्छ। ताजा हावा र दृश्यहरू अद्भुत छन्।" },
+{ category: "mixed", question: "What's something you'd tell your younger self?", answer: "Don't worry so much about what others think. Be yourself and enjoy life.", nepali: "तपाईं आफ्नो कान्छो संस्करणलाई के भन्नुहुन्छ? - अरूले के सोच्छन् भन्ने धेरै चिन्ता नगर्नुहोस्। आफै बन्नुहोस् र जीवनको आनन्द लिनुहोस्।" },
+{ category: "mixed", question: "Do you prefer sunrise or sunset?", answer: "Sunset is more romantic, but sunrise feels like a fresh start. I like both.", nepali: "तपाईंलाई सूर्योदय मन पर्छ कि सूर्यास्त? - सूर्यास्त अधिक रोमान्टिक छ, तर सूर्योदय नयाँ सुरुवात जस्तो लाग्छ। मलाई दुवै मन पर्छ।" },
+{ category: "mixed", question: "What's the most spontaneous thing you've done?", answer: "Booked a flight to Goa at midnight and left the next morning. Best decision ever!", nepali: "तपाईंले गर्नुभएको सबैभन्दा आकस्मिक कुरा के हो? - मध्यरातमा गोवाको उडान बुक गरें र अर्को बिहान गएँ। अहिलेसम्मको उत्तम निर्णय!" },
+{ category: "mixed", question: "Do you like board games?", answer: "Yes, Ludo, Chess, and Carrom are my favorites. Perfect for family time.", nepali: "के तपाईंलाई बोर्ड गेमहरू मन पर्छ? - हो, लुडो, चेस, र क्यारम मेरा मनपर्ने हुन्। परिवारको समयको लागि उत्तम।" },
+{ category: "mixed", question: "What's something that scares you about the future?", answer: "The rising cost of living. I worry about financial stability.", nepali: "भविष्यको बारेमा तपाईंलाई के कुराले डराउँछ? - बढ्दो जीवनयापन लागत। म आर्थिक स्थायित्वको बारेमा चिन्तित छु।" },
+{ category: "mixed", question: "Do you like exercising?", answer: "I don't love it, but I do it to stay healthy. Walking is my favorite exercise.", nepali: "के तपाईंलाई व्यायाम गर्न मन पर्छ? - मलाई मन पर्दैन, तर स्वस्थ रहनको लागि गर्छु। हिड्नु मेरो मनपर्ने व्यायाम हो।" },
+{ category: "mixed", question: "What's your favorite childhood cartoon?", answer: "Tom and Jerry! I still watch it sometimes. It never gets old.", nepali: "तपाईंको बाल्यकालको मनपर्ने कार्टुन के हो? - टम र जेरी! म कहिलेकाहीँ अझै हेर्छु। यो कहिल्यै पुरानो हुँदैन।" },
+{ category: "mixed", question: "Do you like taking risks?", answer: "Calculated risks, yes. Blind risks, no. I think before I act.", nepali: "के तपाईंलाई जोखिम लिन मन पर्छ? - गणना गरिएको जोखिम, हो। अन्धा जोखिम, होइन। म कार्य गर्नु अघि सोच्छु।" },
+{ category: "mixed", question: "What's the best decision you've made?", answer: "Learning English. It opened so many doors for me.", nepali: "तपाईंले गर्नुभएको सबैभन्दा राम्रो निर्णय के हो? - अंग्रेजी सिक्नु। यसले मेरो लागि धेरै ढोका खोल्यो।" },
+{ category: "mixed", question: "Do you like rainy days?", answer: "I love them when I'm home. Not so much when I have to go out.", nepali: "के तपाईंलाई वर्षाका दिनहरू मन पर्छन्? - म घरमा हुँदा तिनीहरूलाई मन पराउँछु। जब म बाहिर जानुपर्छ तब त्यति मन पर्दैन।" },
+{ category: "mixed", question: "What's something you want to achieve in the next 5 years?", answer: "I want to start my own small business and be my own boss.", nepali: "अर्को ५ वर्षमा तपाईं के हासिल गर्न चाहनुहुन्छ? - म मेरो आफ्नै सानो व्यवसाय सुरु गर्न र मेरो आफ्नै मालिक बन्न चाहन्छु।" },
+{ category: "mixed", question: "Do you like watching sports?", answer: "Cricket and football. I watch Nepal matches with great excitement.", nepali: "के तपाईंलाई खेल हेर्न मन पर्छ? - क्रिकेट र फुटबल। म नेपालको खेल ठूलो उत्साहका साथ हेर्छु।" },
+// EDUCATION & EXAMS (9 questions)
+    { category: "education", question: "What subject do you like the most?", answer: "I like English and Science. They are interesting.", nepali: "तपाईंलाई कुन विषय सबैभन्दा मन पर्छ? - मलाई अंग्रेजी र विज्ञान मन पर्छ। ती रोचक छन्।" },
+    { category: "education", question: "Are you preparing for any exam?", answer: "Yes, I am preparing for the IELTS exam.", nepali: "के तपाईं कुनै परीक्षाको तयारी गर्दै हुनुहुन्छ? - हो, म IELTS परीक्षाको तयारी गर्दै छु।" },
+    { category: "education", question: "How can I improve my English speaking?", answer: "Practice daily, speak with friends, and watch English movies.", nepali: "म कसरी मेरो अंग्रेजी बोलाइ सुधार गर्न सक्छु? - दैनिक अभ्यास गर्नुहोस्, साथीहरूसँग बोल्नुहोस्, र अंग्रेजी चलचित्र हेर्नुहोस्।" },
+    { category: "education", question: "What is the meaning of this word?", answer: "Let me check the dictionary. It means 'खुसी' in Nepali.", nepali: "यस शब्दको अर्थ के हो? - म शब्दकोश हेर्छु। यसको नेपाली अर्थ 'खुसी' हो।" },
+    { category: "education", question: "Can you help me with my homework?", answer: "Sure, which question do you need help with?", nepali: "के तपाईं मलाई गृहकार्यमा मद्दत गर्न सक्नुहुन्छ? - पक्कै, कुन प्रश्नमा मद्दत चाहियो?" },
+    { category: "education", question: "What is your GPA?", answer: "My GPA is 3.8 out of 4.0. I study hard.", nepali: "तपाईंको GPA कति हो? - ४.० मध्ये ३.८ हो। म कडा परिश्रम गर्छु।" },
+    { category: "education", question: "Do you want to study abroad?", answer: "Yes, I dream of studying in Canada or Australia.", nepali: "के तपाईं विदेश पढ्न जान चाहनुहुन्छ? - हो, म क्यानडा वा अस्ट्रेलियामा पढ्ने सपना देख्छु।" },
+    { category: "education", question: "What is the pass mark for this test?", answer: "You need 40% to pass this test.", nepali: "यस परीक्षाको पास मार्क कति हो? - पास हुन ४०% चाहिन्छ।" },
+    { category: "education", question: "What grade are you in?", answer: "I am in 10th grade. I have my board exams next year.", nepali: "तपाईं कक्षा कति मा हुनुहुन्छ? - म कक्षा १० मा छु। मेरो अर्को वर्ष बोर्ड परीक्षा छ।" },
+{ category: "education", question: "What is your major subject?", answer: "I am majoring in Business Administration with a focus on Marketing.", nepali: "तपाईंको मुख्य विषय के हो? - म व्यवसाय प्रशासनमा मार्केटिङमा केन्द्रित छु।" },
+{ category: "education", question: "Which university do you attend?", answer: "I study at Tribhuvan University, one of the oldest in Nepal.", nepali: "तपाईं कुन विश्वविद्यालयमा पढ्नुहुन्छ? - म त्रिभुवन विश्वविद्यालयमा पढ्छु, नेपालको सबैभन्दा पुरानो मध्ये एक।" },
+{ category: "education", question: "What's your favorite subject and why?", answer: "History, because I love learning about past civilizations and their stories.", nepali: "तपाईंको मनपर्ने विषय के हो र किन? - इतिहास, किनभने मलाई पुराना सभ्यता र उनीहरूका कथाहरू जान्न मन पर्छ।" },
+{ category: "education", question: "What subject do you find difficult?", answer: "Mathematics is challenging for me, especially calculus and algebra.", nepali: "तपाईंलाई कुन विषय गाह्रो लाग्छ? - गणित मेरो लागि चुनौतीपूर्ण छ, विशेष गरी क्यालकुलस र बीजगणित।" },
+{ category: "education", question: "How do you prepare for exams?", answer: "I make study notes, practice past papers, and teach concepts to my friends.", nepali: "तपाईं परीक्षाको तयारी कसरी गर्नुहुन्छ? - म अध्ययन नोटहरू बनाउँछु, पुराना प्रश्नपत्रहरू अभ्यास गर्छु, र साथीहरूलाई अवधारणाहरू सिकाउँछु।" },
+{ category: "education", question: "Do you prefer online or offline classes?", answer: "I prefer offline because I can interact directly with teachers and friends.", nepali: "के तपाईं अनलाइन वा अफलाइन कक्षा मन पराउनुहुन्छ? - म अफलाइन मन पराउँछु किनभने म शिक्षक र साथीहरूसँग सिधा अन्तरक्रिया गर्न सक्छु।" },
+{ category: "education", question: "What's your study routine like?", answer: "I study for 2 hours in the morning and 3 hours in the evening daily.", nepali: "तपाईंको अध्ययन दिनचर्या कस्तो छ? - म दैनिक बिहान २ घण्टा र साँझ ३ घण्टा पढ्छु।" },
+{ category: "education", question: "What's the biggest challenge students face today?", answer: "I think it's distraction from social media and maintaining focus.", nepali: "आज विद्यार्थीहरूले सामना गर्ने सबैभन्दा ठूलो चुनौती के हो? - मलाई लाग्छ सामाजिक सञ्जालबाट ध्यान भंग र ध्यान केन्द्रित राख्नु हो।" },
+{ category: "education", question: "Do you participate in extracurricular activities?", answer: "Yes, I am in the debate club and also play badminton on weekends.", nepali: "के तपाईं पाठ्यक्रम बाह्य गतिविधिहरूमा सहभागी हुनुहुन्छ? - हो, म बहस क्लबमा छु र सप्ताहन्तमा ब्याडमिन्टन पनि खेल्छु।" },
+{ category: "education", question: "What's the education system like in your country?", answer: "We have 12 years of school, then 4 years of bachelor's degree.", nepali: "तपाईंको देशमा शिक्षा प्रणाली कस्तो छ? - हामीसँग १२ वर्ष स्कूल, त्यसपछि ४ वर्ष स्नातक डिग्री हुन्छ।" },
+{ category: "education", question: "Do you use any learning apps?", answer: "Yes, I use Duolingo for English and Khan Academy for math.", nepali: "के तपाईं कुनै सिकाइ एप्स प्रयोग गर्नुहुन्छ? - हो, म अंग्रेजीको लागि डुओलिङ्गो र गणितको लागि खान एकेडेमी प्रयोग गर्छु।" },
+{ category: "education", question: "What's your dream job?", answer: "I want to become a software engineer at a top tech company.", nepali: "तपाईंको सपनाको जागिर के हो? - म शीर्ष टेक कम्पनीमा सफ्टवेयर इन्जिनियर बन्न चाहन्छु।" },
+{ category: "education", question: "Have you ever failed an exam?", answer: "Yes, once in chemistry. But I studied harder and passed the retest.", nepali: "के तपाईं कहिल्यै परीक्षामा फेल हुनुभएको छ? - हो, एक पटक रसायन विज्ञानमा। तर मैले कडा अध्ययन गरें र पुन: परीक्षा पास गरें।" },
+{ category: "education", question: "Do you think homework is necessary?", answer: "Yes, it reinforces what we learn in class and builds discipline.", nepali: "के तपाईलाई गृहकार्य आवश्यक छ जस्तो लाग्छ? - हो, यसले कक्षामा सिकेको कुरालाई सुदृढ गर्छ र अनुशासन बनाउँछ।" },
+{ category: "education", question: "What's the best advice for learning a new language?", answer: "Immerse yourself daily, practice speaking without fear of mistakes.", nepali: "नयाँ भाषा सिक्नको लागि उत्तम सल्लाह के हो? - दैनिक रूपमा आफैंलाई डुबाउनुहोस्, गल्तीको डर बिना बोल्ने अभ्यास गर्नुहोस्।" },
+{ category: "education", question: "Do you have a favorite teacher?", answer: "My English teacher, Mrs. Gurung. She makes learning fun and interactive.", nepali: "के तपाईंको मनपर्ने शिक्षक छ? - मेरी अंग्रेजी शिक्षिका, श्रीमती गुरुङ। उहाँले सिकाइलाई रमाइलो र अन्तरक्रियात्मक बनाउनुहुन्छ।" },
+{ category: "education", question: "What's the hardest part about learning English?", answer: "Understanding native speakers' fast speech and idioms is challenging.", nepali: "अंग्रेजी सिक्नको सबैभन्दा गाह्रो भाग के हो? - मूल वक्ताहरूको छिटो बोलाइ र मुहावराहरू बुझ्नु चुनौतीपूर्ण छ।" },
+{ category: "education", question: "Do you plan to study abroad?", answer: "Yes, I'm saving money and preparing for TOEFL to apply to universities in Canada.", nepali: "के तपाईं विदेश पढ्न योजना बनाउँदै हुनुहुन्छ? - हो, म पैसा बचत गरिरहेको छु र क्यानाडाका विश्वविद्यालयहरूमा आवेदन दिन TOEFL को तयारी गरिरहेको छु।" },
+{ category: "education", question: "What's the value of education in your opinion?", answer: "Education opens doors, builds confidence, and helps you understand the world better.", nepali: "तपाईंको विचारमा शिक्षाको मूल्य के हो? - शिक्षाले ढोका खोल्छ, आत्मविश्वास बनाउँछ, र संसारलाई राम्रोसँग बुझ्न मद्दत गर्छ।" },
+{ category: "education", question: "Can I borrow your notebook?", answer: "Yes, but please return it by tomorrow.", nepali: "के म तपाईंको कापी पाउन सक्छु? - हो, तर भोलिसम्म फिर्ता गर्नुहोला।" }
+  ];
+  // Total count = 6+7+10+8+6+7+8+8+7+8+8+9 = 92+ (actually more than 92)
+
+  // Helper functions
+  function renderVocabulary(wordsArray) {
+    const container = document.getElementById("vocabList");
+    if(!container) return;
+    container.innerHTML = wordsArray.map(w => `
+      <div class="vocab-card">
+        <div class="eng-word">${w.eng} <span class="badge">English</span></div>
+        <div class="nepali-trans"><i class="fas fa-language"></i> नेपाली: ${w.nep}</div>
+        <div class="example">📖 Example: ${w.example}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderGrammar() {
+    const container = document.getElementById("grammarList");
+    container.innerHTML = grammarLessons.map(g => `
+      <div class="grammar-card">
+        <div><strong>📘 ${g.title}</strong> <span style="background:#e0e7ff; padding:2px 8px; border-radius:20px;">🇳🇵 ${g.nepali}</span></div>
+        <p style="margin-top:10px;">✏️ ${g.rule}</p>
+      </div>
+    `).join('');
+  }
+
+  function renderConversation(filter = "all") {
+    const container = document.getElementById("conversationList");
+    if(!container) return;
+    let filtered = conversationQuestions;
+    if(filter !== "all") {
+      filtered = conversationQuestions.filter(q => q.category === filter);
+    }
+    container.innerHTML = filtered.map((q, idx) => `
+      <div class="conversation-card">
+        <div class="question-bubble">
+          <div class="question-text"><i class="fas fa-question-circle"></i> ❓ ${q.question}</div>
+          <div class="answer-text"><i class="fas fa-reply"></i> 💬 ${q.answer}</div>
+          <div class="nepali-trans" style="margin-top:10px;"><i class="fas fa-language"></i> 🇳🇵 नेपाली: ${q.nepali}</div>
+        </div>
+        <div class="badge" style="margin-top:5px;">🏷️ ${q.category.toUpperCase()}</div>
+      </div>
+    `).join('');
+    // Show total count
+    let countDiv = document.getElementById("totalCountDisplay");
+    if(!countDiv) {
+      countDiv = document.createElement("div");
+      countDiv.id = "totalCountDisplay";
+      countDiv.style.margin = "1rem 0";
+      countDiv.style.fontWeight = "bold";
+      countDiv.style.padding = "0.5rem";
+      countDiv.style.background = "#e6f0ff";
+      countDiv.style.borderRadius = "1rem";
+      container.parentNode.insertBefore(countDiv, container);
+    }
+    countDiv.innerHTML = `📊 Showing ${filtered.length} conversation questions | Total library: ${conversationQuestions.length}+ questions with answers & Nepali translations`;
+  }
+
+  // Stories
+  const stories = [
+    { title: "At the Hospital - Patient & Nurse Conversation", english: "Patient: Nurse, I have severe pain in my chest. Nurse: Please lie down immediately. I will call the emergency doctor. Patient: Thank you. Is it serious? Nurse: Don't worry. The doctor will examine you right now.", nepali: "बिरामी: नर्स, मेरो छातीमा गम्भीर दुखाइ छ। नर्स: कृपया तुरुन्तै सुत्नुहोस्। म आपत्कालीन डाक्टर बोलाउँछु। बिरामी: धन्यवाद। के यो गम्भीर छ? नर्स: चिन्ता नलिनुहोस्। डाक्टरले अहिले नै जाँच गर्नुहुन्छ।" },
+    { title: "Talking to a Doctor", english: "Doctor: What brings you here today? Patient: I have fever and sore throat for three days. Doctor: Let me check your throat. Open your mouth. Patient: Aah. Doctor: It's a bacterial infection. Take these antibiotics twice daily.", nepali: "डाक्टर: आज तपाईंलाई के समस्या छ? बिरामी: मलाई तीन दिनदेखि ज्वरो र घाँटी दुखाइ छ। डाक्टर: म घाँटी जाँच गर्छु। मुख खोल्नुहोस्। बिरामी: आह्। डाक्टर: ब्याक्टेरियल संक्रमण छ। यो एन्टिबायोटिक दिनको दुई पटक खानुहोस्।" },
+    { title: "Family Dinner Conversation", english: "Mother: How was your day at school? Son: It was good! I got an A on my English test. Father: That's wonderful! We are proud of you. Let's celebrate with your favorite food. Daughter: Can we have pizza tonight? Mother: Yes, everyone agrees!", nepali: "आमा: स्कूलमा तिम्रो दिन कस्तो थियो? छोरा: राम्रो थियो! मैले अंग्रेजी परीक्षामा A ल्याएँ। बुबा: धेरै राम्रो! हामीलाई तिमीमा गर्व छ। मनपर्ने खाना खाएर मनाऔं। छोरी: के हामी आज राति पिज्जा खान सक्छौं? आमा: हो, सबै सहमत छन्!" }
+  ];
+
+  function renderStories() {
+    const container = document.getElementById("storiesList");
+    container.innerHTML = stories.map(s => `
+      <div class="conversation-card">
+        <h3>📖 ${s.title}</h3>
+        <p style="font-weight:500; margin-top:8px;">🇬🇧 ${s.english}</p>
+        <p style="background:#f1f5f9; padding:8px; border-radius:12px; margin-top:10px;">🇳🇵 नेपाली: ${s.nepali}</p>
+      </div>
+    `).join('');
+  }
+
+  // Filters
+  function setupFilters() {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active-filter"));
+        btn.classList.add("active-filter");
+        renderConversation(btn.getAttribute("data-filter"));
+      });
+    });
+  }
+
+  // Navigation
+  const panels = {
+    vocab: document.getElementById("vocabPanel"),
+    grammar: document.getElementById("grammarPanel"),
+    conversation: document.getElementById("conversationPanel"),
+    stories: document.getElementById("storiesPanel")
+  };
+  function showPanel(panelName) {
+    Object.keys(panels).forEach(p => panels[p].classList.remove("active-panel"));
+    panels[panelName].classList.add("active-panel");
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+    document.querySelector(`.nav-btn[data-tab="${panelName}"]`).classList.add("active");
+    if(panelName === "conversation") renderConversation("all");
+  }
+  document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => showPanel(btn.dataset.tab)));
+
+  document.getElementById("loadMoreVocab")?.addEventListener("click", () => {
+    vocabulary.push(...extraVocab);
+    renderVocabulary(vocabulary);
+    alert("Additional vocabulary added! Keep learning.");
+  });
+
+  renderVocabulary(vocabulary);
+  renderGrammar();
+  renderConversation("all");
+  renderStories();
+  setupFilters();
+</script>
+</body>
+</html>
